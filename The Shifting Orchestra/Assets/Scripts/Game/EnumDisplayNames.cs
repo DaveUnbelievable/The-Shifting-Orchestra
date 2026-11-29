@@ -1,24 +1,17 @@
 using System.Collections.Generic;
-using UnityEngine;
 
 public static class EnumDisplayNames
 {
     public static Dictionary<Enums.AudioClipKey, string> AudioClipKeyDisplayNames = new Dictionary<Enums.AudioClipKey, string> {
-        {Enums.AudioClipKey.A_MAJOR, "A Major"},
-        {Enums.AudioClipKey.B_MAJOR, "B Major"},
-        {Enums.AudioClipKey.C_MAJOR, "C Major"},
-        {Enums.AudioClipKey.D_MAJOR, "D Major"},
-        {Enums.AudioClipKey.E_MAJOR, "E Major"},
-        // {Enums.AudioClipKey.F_MAJOR, "F Major"},
-        // {Enums.AudioClipKey.G_MAJOR, "G Major"},
+        {Enums.AudioClipKey.LOW, "low"},
+        {Enums.AudioClipKey.NORMAL, "normal"},
+        {Enums.AudioClipKey.HIGH, "high"},
     };
 
     public static Dictionary<Enums.AudioClipSpeed, string> AudioClipSpeedDisplayNames = new Dictionary<Enums.AudioClipSpeed, string> {
-        {Enums.AudioClipSpeed.SLOWEST, "slowest"},
-        {Enums.AudioClipSpeed.SLOWER, "slow"},
+        {Enums.AudioClipSpeed.SLOW, "slow"},
         {Enums.AudioClipSpeed.NORMAL, "normal"},
-        {Enums.AudioClipSpeed.FASTER, "fast"},
-        {Enums.AudioClipSpeed.FASTEST, "fastest"},
+        {Enums.AudioClipSpeed.FAST, "fast"},
     };
 
     public static Dictionary<Enums.InstrumentType, string> InstrumentTypeDisplayNames = new Dictionary<Enums.InstrumentType, string> {
@@ -38,6 +31,5 @@ public static class EnumDisplayNames
         {Enums.MusicalRole.HARMONY, "harmony"},
         {Enums.MusicalRole.MELODY, "melody"},
         {Enums.MusicalRole.RHYTHM, "rhythm"},
-        // {Enums.MusicalRole.SOLO, "solo"},
     };
 }

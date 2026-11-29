@@ -4,11 +4,9 @@ using UnityEngine;
 public static class EnumValues
 {
     public static Dictionary<Enums.AudioClipSpeed, int> AudioClipSpeedValues = new Dictionary<Enums.AudioClipSpeed, int> {
-        {Enums.AudioClipSpeed.SLOWEST, 80},
-        {Enums.AudioClipSpeed.SLOWER, 90},
+        {Enums.AudioClipSpeed.SLOW, 80},
         {Enums.AudioClipSpeed.NORMAL, 100},
-        {Enums.AudioClipSpeed.FASTER, 110},
-        {Enums.AudioClipSpeed.FASTEST, 120},
+        {Enums.AudioClipSpeed.FAST, 120},
     };
 
     public static Dictionary<Enums.MusicalRole, float> MusicalRoleProminence = new Dictionary<Enums.MusicalRole, float> {

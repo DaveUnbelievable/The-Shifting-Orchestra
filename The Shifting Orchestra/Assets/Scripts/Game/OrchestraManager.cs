@@ -20,7 +20,6 @@ public class OrchestraManager : MonoBehaviour
     public Enums.AudioClipKey Key;
     public Enums.AudioClipSpeed Tempo;
 
-    // TODO: possibility to not use an instrument group in a gig
     public Dictionary<Enums.InstrumentType, InstrumentGroup> InstrumentGroups;
 
     public void CreateStartingOrchestra()

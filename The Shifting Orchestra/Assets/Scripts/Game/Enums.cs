@@ -21,20 +21,16 @@ public static class Enums
 
     public enum AudioClipSpeed
     {
-        SLOWEST,
-        SLOWER,
+        SLOW,
         NORMAL,
-        FASTER,
-        FASTEST,
+        FAST,
     }
 
     public enum AudioClipKey
     {
-        A_MAJOR,
-        B_MAJOR,
-        C_MAJOR,
-        D_MAJOR,
-        E_MAJOR,
+        LOW,
+        NORMAL,
+        HIGH,
     }
 
     public enum MusicPiece
