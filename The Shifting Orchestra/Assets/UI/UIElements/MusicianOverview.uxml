@@ -1,10 +1,7 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:VisualElement name="vel_musician_overview" style="flex-grow: 1; flex-direction: row;">
-        <ui:VisualElement name="vel_left" style="flex-grow: 1;">
-            <ui:Label text="Name" name="lbl_name"/>
-            <ui:Label text="Instrument" name="lbl_instrument"/>
-            <ui:Button text="fire" name="btn_fire"/>
-        </ui:VisualElement>
-        <ui:Image name="img_musician" style="background-color: rgb(79, 181, 197); width: 100px; height: 100px;"/>
+    <ui:VisualElement name="vel_musician_overview" style="flex-direction: column; padding-right: 20px; margin-right: 10px; margin-top: 10px; margin-bottom: 10px; margin-left: 10px; padding-top: 20px; padding-bottom: 20px; padding-left: 20px; background-color: rgba(0, 0, 0, 0.086); border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px; border-bottom-left-radius: 10px; width: 350px; height: 150px; justify-content: space-between;">
+        <ui:Label text="Name" name="lbl_name"/>
+        <ui:Label text="Instrument" name="lbl_instrument"/>
+        <ui:Button text="FIRE" name="btn_fire"/>
     </ui:VisualElement>
 </ui:UXML>

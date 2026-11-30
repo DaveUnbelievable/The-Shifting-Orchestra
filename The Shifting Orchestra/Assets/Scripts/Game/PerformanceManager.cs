@@ -34,17 +34,9 @@ public class PerformanceManager
                 case Enums.GigRequirementType.TEMPO:
                     if (requirement.PreferredTempo.HasValue)
                     {
-                        int preferredTempo = requirement.PreferredTempo.Value;
-                        // get value of the selected speed enum
-                        int speedValue = EnumValues.AudioClipSpeedValues[orchestraManager.Tempo];
-                        // check if tempo is below or above preferred tempo
-                        // bool isInGraceArea = (speedValue - graceArea) < preferredTempo && preferredTempo < (speedValue + graceArea);
-                        bool tempoIsInGraceArea = (preferredTempo - graceArea) <= speedValue && speedValue <= (preferredTempo + graceArea);
-                        if (!tempoIsInGraceArea)
+                        if (requirement.PreferredTempo.Value != orchestraManager.Tempo)
                         {
-                            // subtract difference between tempos (account for grace area)
-                            // TODO: check math
-                            deduction = Math.Max(Math.Abs(preferredTempo - speedValue) - graceArea, 1);
+                            deduction = 15;
                         }
                     }
                     else

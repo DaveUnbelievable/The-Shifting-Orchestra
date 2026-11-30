@@ -541,6 +541,12 @@ MonoBehaviour:
   RunWon: 0
   Upgrades:
   - {fileID: 11400000, guid: f0dc6c1688f6723498901cd5aecd655a, type: 2}
+  GigOfferTiers:
+  - {fileID: 11400000, guid: f7b5dc787d209c7428e5bd000bc53daf, type: 2}
+  - {fileID: 11400000, guid: 59d7bf4f62f27da428f090469fcd6d23, type: 2}
+  - {fileID: 11400000, guid: 0d606c26e969515438b1877464965af5, type: 2}
+  - {fileID: 11400000, guid: 0f14d234dd0b02b40b60774559ef708c, type: 2}
+  - {fileID: 11400000, guid: b43af1958c7cc204fbe63f5073cb45db, type: 2}
 --- !u!4 &491460956
 Transform:
   m_ObjectHideFlags: 0
@@ -1607,7 +1613,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrchestraManager
   Key: 2
-  Tempo: 2
 --- !u!114 &1311056230
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2885,6 +2890,7 @@ MonoBehaviour:
   - Rodriguez
   - Martinez
   - Garcia
+  ProminenceTextsInstrumentReplacePhrase: '[instrument]'
 --- !u!4 &1851038832
 Transform:
   m_ObjectHideFlags: 0

@@ -18,9 +18,9 @@ public class PerformanceRequirementEvaluation : VisualElement
         img_checkmark = this.Q<Image>("img_checkmark");
     }
 
-    public void ShowEvaluation(GigRequirementResult gigRequirementResult)
+    public void ShowEvaluation(GigRequirementResult gigRequirementResult, GigOfferTier tier)
     {
-        lbl_requirement.text = gigRequirementResult.Requirement.GetRequirementText();
+        lbl_requirement.text = gigRequirementResult.Requirement.GetRequirementText(tier);
 
         lbl_deduction.style.display = DisplayStyle.None;
         img_checkmark.style.display = DisplayStyle.None;

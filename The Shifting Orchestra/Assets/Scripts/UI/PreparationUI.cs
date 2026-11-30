@@ -24,7 +24,7 @@ public class PreparationUI : MonoBehaviour
     private DropdownField drp_instrument_group;
     private Slider sld_volume_change;
     private DropdownField drp_musical_role;
-    private ListView liv_musicians;
+    private VisualElement vel_musicians;
     private Button btn_perform_gig;
     private VisualElement vel_musician_market;
     private VisualElement vel_upgrades;
@@ -54,10 +54,8 @@ public class PreparationUI : MonoBehaviour
         });
         // musical role
         drp_musical_role = root.Q<DropdownField>("drp_musical_role");
-        // fill all dropdown fields
-        FillDropdownFields();
         // musicians
-        liv_musicians = root.Q<ListView>("liv_musicians");
+        vel_musicians = root.Q<VisualElement>("vel_musicians");
         // musician market
         vel_musician_market = root.Q<VisualElement>("vel_musician_market");
         // upgrades
@@ -75,6 +73,11 @@ public class PreparationUI : MonoBehaviour
                 ShowUpgrades();
             }
         };
+
+        RunManager.Instance.RunStarted += () =>
+        {
+            FillDropdownFields();
+        };
     }
     
     private void FillDropdownFields()
@@ -83,25 +86,29 @@ public class PreparationUI : MonoBehaviour
         SetupEnumDropdown<Enums.AudioClipKey>(
             drp_key_change,
             key => KeyChanged(key),
-            key => EnumDisplayNames.AudioClipKeyDisplayNames[key]
+            key => EnumDisplayNames.AudioClipKeyDisplayNames[key],
+            Enums.AudioClipKey.NORMAL
         );
         // tempo
         SetupEnumDropdown<Enums.AudioClipSpeed>(
             drp_tempo_change,
             tempo => TempoChanged(tempo),
-            tempo => EnumDisplayNames.AudioClipSpeedDisplayNames[tempo]
+            tempo => EnumDisplayNames.AudioClipSpeedDisplayNames[tempo],
+            Enums.AudioClipSpeed.NORMAL
         );
         // instrument group
         SetupEnumDropdown<Enums.InstrumentType>(
             drp_instrument_group,
             instrument => InstrumentGroupChanged(instrument),
-            instrument => EnumDisplayNames.InstrumentTypeDisplayNames[instrument]
+            instrument => EnumDisplayNames.InstrumentTypeDisplayNames[instrument],
+            Enums.InstrumentType.STRINGS
         );
         // musical role
         SetupEnumDropdown<Enums.MusicalRole>(
             drp_musical_role,
             role => MusicalRoleChanged(role),
-            role => EnumDisplayNames.MusicalRoleDisplayNames[role]
+            role => EnumDisplayNames.MusicalRoleDisplayNames[role],
+            Enums.MusicalRole.MELODY
         );
     }
 
@@ -128,23 +135,15 @@ public class PreparationUI : MonoBehaviour
                 // musical role
                 drp_musical_role.index = (int)instrumentGroup.MusicalRole;
                 // show musicians
-                SetupMusicianList(liv_musicians, instrumentGroup.Musicians);
+                vel_musicians.Clear();
+                foreach (Musician musician in instrumentGroup.Musicians)
+                {
+                    MusicianOverview overview = new MusicianOverview(musicianOverviewAsset);
+                    vel_musicians.Add(overview);
+                    overview.SetMusician(musician);
+                }
             }
         }
-    }
-
-    private void SetupMusicianList(ListView listView, List<Musician> musicians)
-    {
-        listView.itemsSource = null;
-        listView.makeItem = () => {
-            return new MusicianOverview(musicianOverviewAsset);
-        };
-        listView.bindItem = (element, index) =>
-        {
-            ((MusicianOverview)element).SetMusician(musicians[index]);
-        };
-        listView.itemsSource = musicians;
-        listView.Rebuild();
     }
 
     private void MusicalRoleChanged(Enums.MusicalRole role)
@@ -163,13 +162,17 @@ public class PreparationUI : MonoBehaviour
         OrchestraManager.Instance.SetVolume(currentSelectedInstrumentGroup, volume);
     }
 
-    private void SetupEnumDropdown<T>(DropdownField dropdown, Action<T> onSelected, Func<T, string> getDisplayName = null) where T : Enum
+    private void SetupEnumDropdown<T>(DropdownField dropdown, Action<T> onSelected, Func<T, string> getDisplayName,T defaultValue) where T : Enum
     {
         var values = Enum.GetValues(typeof(T)).Cast<T>().ToList();
 
-        dropdown.choices = values
-            .Select(v => getDisplayName?.Invoke(v) ?? v.ToString())
-            .ToList();
+        dropdown.choices = values.Select(v => getDisplayName.Invoke(v) ?? v.ToString()).ToList();
+
+        int defaultIndex = values.IndexOf(defaultValue);
+        if (defaultIndex >= 0)
+        {
+            dropdown.index = defaultIndex;
+        }
 
         dropdown.RegisterValueChangedCallback(evt =>
         {
@@ -179,6 +182,7 @@ public class PreparationUI : MonoBehaviour
                 onSelected(values[index]);
             }
         });
+        
     }
 
     public void ShowMusiciansForHire()
@@ -201,7 +205,7 @@ public class PreparationUI : MonoBehaviour
         string allRequirements = "Requirements:\n";
         foreach (GigRequirement requirement in gigOffer.Requirements)
         {
-            allRequirements += $"{requirement.GetRequirementText()}\n";
+            allRequirements += $"{requirement.GetRequirementText(gigOffer.Tier)}\n";
         }
         lbl_gig_requirements.text = allRequirements;
         // show money

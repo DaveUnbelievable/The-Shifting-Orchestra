@@ -5,19 +5,30 @@ using Random = UnityEngine.Random;
 
 public class GigOffer
 {
+    public GigOfferTier Tier {get; private set; }
     public List<GigRequirement> Requirements { get; private set; }
     public int MoneyReward { get; private set; }
     public int ReputationReward { get; private set; }
 
     public GigOffer()
     {
+        int currentReputation = RunManager.Instance.CurrentRunData.CurrentReputation;
+        // get tier
+        List<GigOfferTier> possibleTiers = new List<GigOfferTier>();
+        foreach (GigOfferTier tier in RunManager.Instance.GigOfferTiers)
+        {
+            if (tier.MinReputation <= currentReputation && currentReputation <= tier.MaxReputation)
+            {
+                possibleTiers.Add(tier);
+            }
+        }
+        Tier = possibleTiers[Random.Range(0, possibleTiers.Count)];
         // create list of requirements for the gig offer
         Requirements = new List<GigRequirement>
         {
             // add orchestra size requirement
             new GigRequirement(Enums.GigRequirementType.ORCHESTRA_SIZE, Enums.GigRequirementImportance.VERY_IMPORTANT)
         };
-
         // 50% chance of even having a tempo/volume requirement -> only one of them can be requirement at a time, not both
         if (Random.value < 0.5f)
         {
@@ -57,7 +68,6 @@ public class GigOffer
         // sort requirements by importane
         Requirements.Sort((left, right) => EnumValues.GigRequirementImportanceValues[right.Importance].CompareTo(EnumValues.GigRequirementImportanceValues[left.Importance]));
         // create money reward, reputation reward, and minimum orchestra size for the gig offer according to current reputation of the player
-        int currentReputation = RunManager.Instance.CurrentRunData.CurrentReputation;
         // money: min 30, max 200, -> 170 x current reputation in percent
         MoneyReward = 30 + 170 * currentReputation / GameDatabase.Instance.ReputationMax;
         // randomize a little

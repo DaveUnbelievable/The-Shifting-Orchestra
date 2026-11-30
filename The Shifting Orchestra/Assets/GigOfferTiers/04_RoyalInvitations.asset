@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e770590013271745a7a1be10e706fe5, type: 3}
+  m_Name: 04_RoyalInvitations
+  m_EditorClassIdentifier: Assembly-CSharp::GigOfferTier
+  TierName: Royal Invitation
+  MinReputation: 60
+  MaxReputation: 90
+  TierColor: {r: 0.5188679, g: 0.3255162, b: 0.3255162, a: 1}
+  InstrumentProminenceTexts:
+  - MinProminence: 0
+    MaxProminence: 24
+    Text: The royal family has classified the [instrument]'s performance as a state
+      secret. Not a single audible note, please.
+  - MinProminence: 25
+    MaxProminence: 49
+    Text: The royal dinner guests enjoy the [instrument] as a pleasant little addition.
+      Nothing more, nothing less.
+  - MinProminence: 50
+    MaxProminence: 74
+    Text: The guests at the royal dinner would like to hear the [instrument] without
+      having to shout over it.
+  - MinProminence: 75
+    MaxProminence: 100
+    Text: His Majesty has personally requested the [instrument]. His Majesty has
+      also requested that it be REALLY loud.
+  SpeedTexts:
+  - Speed: 0
+    Text: Her Majesty enjoys a leisurely performance. She has nowhere else to be.
+  - Speed: 1
+    Text: The royal court expects precision, grace and absolutely no unnecessary
+      excitement.
+  - Speed: 2
+    Text: His Majesty is late for his own banquet. Apparently, the music should hurry
+      too.
+  VolumeTexts:
+  - MinVolume: 50
+    MaxVolume: 59
+    Text: His Majesty is discussing matters of state. The orchestra must remain barely
+      audible.
+  - MinVolume: 60
+    MaxVolume: 69
+    Text: The royal guests appreciate a delicate performance. Nobody should have
+      to raise their voice.
+  - MinVolume: 70
+    MaxVolume: 79
+    Text: The ballroom is enormous. His Majesty expects the music to reach every
+      corner.
+  - MinVolume: 80
+    MaxVolume: 89
+    Text: Her Majesty wants the performance to be heard throughout the entire palace.
+  - MinVolume: 90
+    MaxVolume: 100
+    Text: His Majesty has ordered the loudest performance in royal history. The windows
+      are not under royal protection.
+  OrchestraSizeText: His Majesty has ordered at least [requirement] musicians for
+    the royal banquet. The palace has plenty of room, and he intends to use it.

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -7,7 +8,7 @@ public class GigRequirement
 {
     public Enums.GigRequirementType RequirementType;
     public KeyValuePair<Enums.InstrumentType, int>? PreferredInstrumentProminence { get; private set; }
-    public int? PreferredTempo { get; private set; }
+    public Enums.AudioClipSpeed? PreferredTempo { get; private set; }
     public float? PreferredVolume { get; private set; }
     public int? MinOrchestraSize {get; private set;}
     public Enums.GigRequirementImportance Importance;
@@ -19,7 +20,7 @@ public class GigRequirement
         switch (requirementType) {
             case Enums.GigRequirementType.TEMPO:
                 // Random between 70 and 130
-                PreferredTempo = Random.Range(GameDatabase.Instance.GigPreferredTempoMin, GameDatabase.Instance.GigPreferredTempoMax);
+                PreferredTempo = (Enums.AudioClipSpeed)Random.Range(0, Enum.GetValues(typeof(Enums.AudioClipSpeed)).Length);
                 break;
             case Enums.GigRequirementType.VOLUME:
                 // Random between 50 and 100
@@ -46,25 +47,24 @@ public class GigRequirement
         PreferredInstrumentProminence = new KeyValuePair<Enums.InstrumentType, int>(instrumentType, preferredProminence);
     }
 
-    public string GetRequirementText()
+    public string GetRequirementText(GigOfferTier tier)
     {
-        string requirementText = "";
+        string requirementText = "not found";
         switch (RequirementType) {
             case Enums.GigRequirementType.INSTRUMENTS:
-                requirementText += Enums.GigRequirementType.INSTRUMENTS;
-                requirementText += " - ";
-                requirementText += PreferredInstrumentProminence?.Key;
-                requirementText += ": ";
-                requirementText += PreferredInstrumentProminence?.Value;
+                string instrumentText = tier.InstrumentProminenceTexts.First(x => x.MinProminence <= PreferredInstrumentProminence?.Value && PreferredInstrumentProminence?.Value <= x.MaxProminence).Text;
+                string replaceThis = GameDatabase.Instance.ProminenceTextsInstrumentReplacePhrase;
+                string withThat = EnumDisplayNames.InstrumentTypeDisplayNames[(Enums.InstrumentType)PreferredInstrumentProminence?.Key];
+                requirementText = instrumentText.Replace(replaceThis, withThat);
                 break;
             case Enums.GigRequirementType.TEMPO:
-                requirementText += $"Tempo: {PreferredTempo}";
+                requirementText = tier.SpeedTexts.First(x => x.Speed == PreferredTempo).Text;
                 break;
             case Enums.GigRequirementType.VOLUME:
-                requirementText += $"Volume: {PreferredVolume}";
+                requirementText = tier.VolumeTexts.First(x => x.MinVolume <= PreferredVolume && PreferredVolume <= x.MaxVolume).Text;
                 break;
             case Enums.GigRequirementType.ORCHESTRA_SIZE:
-                requirementText += $"Orchestra Size: {MinOrchestraSize}";
+                requirementText = tier.OrchestraSizeText.Replace(GameDatabase.Instance.RequirementReplacePhrase, MinOrchestraSize.ToString());
                 break;
         }
         requirementText += $"({Importance})";

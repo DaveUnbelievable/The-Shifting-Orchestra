@@ -1,0 +1,4 @@
+@import url("UnityDefaultRuntimeTheme.tss");
+
+@import url("/Assets/UI/Styles/General.uss");
+VisualElement {}

@@ -3,18 +3,15 @@ using UnityEngine.UIElements;
 
 public class EndResultUI : MonoBehaviour
 {
-    private Label lbl_final_money;
-    private Label lbl_final_reputation;
+    private Label lbl_run_ended;
     private Button btn_end_run;
 
     private void Start()
     {
         VisualElement root = GetComponent<UIDocument>().rootVisualElement;
 
-        // final money
-        lbl_final_money = root.Q<Label>("lbl_final_money");
-        // final reputation
-        lbl_final_reputation = root.Q<Label>("lbl_final_reputation");
+        // text run ended
+        lbl_run_ended = root.Q<Label>("lbl_run_ended");
         // finish button
         btn_end_run = root.Q<Button>("btn_end_run");
         btn_end_run.RegisterCallback<ClickEvent>(EndRun);
@@ -31,8 +28,15 @@ public class EndResultUI : MonoBehaviour
 
     private void ShowEndResult()
     {
-        lbl_final_money.text = $"Final money: {RunManager.Instance.CurrentRunData.CurrentMoney}€";
-        lbl_final_reputation.text = $"Final reputation: {RunManager.Instance.CurrentRunData.CurrentReputation}€";
+        if (RunManager.Instance.RunWon)
+        {
+            lbl_run_ended.text = "You successfully performed all 7 gigs!";
+        }
+        else
+        {
+            lbl_run_ended.text = "You lost.";
+        }
+        
     }
 
     private void EndRun(ClickEvent evt)

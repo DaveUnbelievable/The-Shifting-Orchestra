@@ -1,32 +1,36 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:currencies="TheShiftingOrchestra.UI" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:Template name="Currencies" src="project://database/Assets/UI/UIElements/Currencies.uxml?fileID=9197481963319205126&amp;guid=9207fb8d74263ac4cbe2c4ad18175cb3&amp;type=3#Currencies"/>
+    <Style src="project://database/Assets/UI/Styles/Preparation.uss?fileID=7433441132597879392&amp;guid=4cafc60d433575642992c44ec18ef759&amp;type=3#Preparation"/>
     <ui:VisualElement name="vel_orchestra_prep" style="flex-grow: 1;">
-        <ui:TabView>
-            <ui:Tab label="Gig" name="tab_chosen_gig">
-                <ui:Label text="requirements" name="lbl_gig_requirements"/>
+        <ui:VisualElement name="vel_above" style="justify-content: space-between; align-items: center; flex-direction: row; padding-top: 20px; padding-right: 20px; padding-bottom: 20px; padding-left: 20px; flex-shrink: 0; background-color: rgb(212, 206, 189);">
+            <ui:Label text="PREPARATION" name="lbl_preparation" enable-rich-text="true" style="font-size: 40px; -unity-font-style: bold; flex-grow: 1;"/>
+            <ui:Instance template="Currencies" name="cur_currencies" style="margin-right: 20px;"/>
+            <ui:Button text="PERFORM GIG" name="btn_perform_gig"/>
+        </ui:VisualElement>
+        <ui:TabView name="TabView" style="width: 40%; align-self: flex-end; background-color: rgb(212, 206, 189); flex-grow: 1;">
+            <ui:Tab label="GIG" name="tab_chosen_gig" style="margin-top: 10px; margin-right: 10px; margin-bottom: 10px; margin-left: 10px;">
                 <ui:Label text="money" name="lbl_gig_money_reward"/>
                 <ui:Label text="reputation" name="lbl_gig_reputation_reward"/>
+                <ui:Label text="requirements" name="lbl_gig_requirements"/>
             </ui:Tab>
-            <ui:Tab label="Orchestra" name="tab_orchestra">
+            <ui:Tab label="ORCHESTRA" name="tab_orchestra" style="margin-right: 10px; margin-left: 10px; margin-top: 10px; margin-bottom: 10px;">
                 <ui:VisualElement name="vel_full_orchestra_change" style="flex-grow: 1;">
-                    <ui:DropdownField label="key" name="drp_key_change"/>
-                    <ui:DropdownField label="tempo" name="drp_tempo_change"/>
-                    <ui:DropdownField label="instrument group" name="drp_instrument_group"/>
+                    <ui:DropdownField label="KEY" name="drp_key_change"/>
+                    <ui:DropdownField label="TEMPO" name="drp_tempo_change"/>
+                    <ui:DropdownField label="INSTRUMENT" name="drp_instrument_group"/>
                 </ui:VisualElement>
                 <ui:VisualElement name="vel_instrument_group_changes" style="flex-grow: 1;">
-                    <ui:Slider label="Volume" value="70" high-value="100" name="sld_volume_change" low-value="20"/>
-                    <ui:DropdownField label="musical role" name="drp_musical_role"/>
-                    <ui:ListView name="liv_musicians" virtualization-method="DynamicHeight" style="flex-grow: 1;"/>
+                    <ui:Slider label="VOLUME" value="70" high-value="100" name="sld_volume_change" low-value="20"/>
+                    <ui:DropdownField label="ROLE" name="drp_musical_role"/>
+                    <ui:VisualElement name="vel_musicians" style="flex-grow: 1; flex-direction: row; flex-wrap: wrap;"/>
                 </ui:VisualElement>
             </ui:Tab>
-            <ui:Tab label="Musician Market" name="tab_musician_market">
-                <ui:VisualElement name="vel_musician_market" style="flex-grow: 1;"/>
+            <ui:Tab label="HIRING" name="tab_musician_market" style="margin-top: 10px; margin-right: 10px; margin-bottom: 10px; margin-left: 10px;">
+                <ui:VisualElement name="vel_musician_market" style="flex-grow: 1; flex-direction: row; flex-wrap: wrap;"/>
             </ui:Tab>
-            <ui:Tab label="Upgrades" name="tab_upgrades">
+            <ui:Tab label="UPGRADES" name="tab_upgrades" style="margin-top: 10px; margin-right: 10px; margin-bottom: 10px; margin-left: 10px;">
                 <ui:VisualElement name="vel_upgrades" style="flex-grow: 1;"/>
             </ui:Tab>
         </ui:TabView>
-        <ui:Button text="perform gig" name="btn_perform_gig"/>
-        <ui:Instance template="Currencies" name="cur_currencies"/>
     </ui:VisualElement>
 </ui:UXML>

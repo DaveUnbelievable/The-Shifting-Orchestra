@@ -1,6 +1,6 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:VisualElement name="ve_orchestra_upgrade_card" data-source-type="OrchestraUpgrade, Assembly-CSharp" style="flex-grow: 1;">
-        <ui:Label text="Upgrade Headline" name="lbl_upgrade_headline">
+    <ui:VisualElement name="ve_orchestra_upgrade_card" data-source-type="OrchestraUpgrade, Assembly-CSharp" style="flex-grow: 1; border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px; border-bottom-left-radius: 10px; background-color: rgba(0, 0, 0, 0.078); margin-top: 20px; margin-right: 20px; margin-bottom: 20px; margin-left: 20px; padding-top: 20px; padding-right: 20px; padding-bottom: 20px; padding-left: 20px;">
+        <ui:Label text="&lt;u&gt;Upgrade Headline&lt;/u&gt;" name="lbl_upgrade_headline" style="font-size: 30px; -unity-text-align: upper-center; margin-top: 0; margin-right: 60px; margin-bottom: 10px; margin-left: 60px;">
             <Bindings>
                 <ui:DataBinding property="text" data-source-path="UpgradeHeadline" binding-mode="ToTarget"/>
             </Bindings>
@@ -10,25 +10,25 @@
                 <ui:DataBinding property="source" data-source-path="UpgradeImage" binding-mode="ToTarget"/>
             </Bindings>
         </ui:Image>
-        <ui:Label text="Upgrade Text" name="lbl_upgrade_text">
+        <ui:Label text="Upgrade Text" name="lbl_upgrade_text" style="-unity-text-align: upper-center;">
             <Bindings>
                 <ui:DataBinding property="text" data-source-path="UpgradeText" binding-mode="ToTarget"/>
                 <ui:DataBinding property="style.display" data-source-path="DisplayNormalText" binding-mode="ToTarget"/>
             </Bindings>
         </ui:Label>
-        <ui:Label text="Upgrade Max Text" name="lbl_upgrade_max_text" enabled="true">
+        <ui:Label text="Upgrade Max Text" name="lbl_upgrade_max_text" enabled="true" style="-unity-text-align: upper-center;">
             <Bindings>
                 <ui:DataBinding property="text" data-source-path="MaxUpgradeText" binding-mode="ToTarget"/>
                 <ui:DataBinding property="style.display" data-source-path="DisplayMaxText" binding-mode="ToTarget"/>
             </Bindings>
         </ui:Label>
-        <ui:Button text="Upgrade" name="btn_buy_upgrade" enabled="true">
+        <ui:Button text="Upgrade" name="btn_buy_upgrade" enabled="true" style="margin-top: 10px; margin-right: 0; margin-bottom: 10px; margin-left: 0;">
             <Bindings>
                 <ui:DataBinding property="text" data-source-path="UpgradeButtonText" binding-mode="ToTarget"/>
                 <ui:DataBinding property="enabledSelf" data-source-path="PlayerHasEnoughMoneyToBuyUpgrade" binding-mode="ToTarget"/>
             </Bindings>
         </ui:Button>
-        <ui:Label text="Upgrades Left Text" name="lbl_upgrades_left_text" enabled="true">
+        <ui:Label text="10/10" name="lbl_upgrades_left_text" enabled="true" style="-unity-text-align: upper-left; align-self: flex-end; position: absolute; right: 20px;">
             <Bindings>
                 <ui:DataBinding property="text" data-source-path="UpgradesLeftText" binding-mode="ToTarget"/>
             </Bindings>

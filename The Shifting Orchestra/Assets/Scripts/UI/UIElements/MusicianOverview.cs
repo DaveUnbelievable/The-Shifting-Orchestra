@@ -3,8 +3,6 @@ using UnityEngine.UIElements;
 
 public class MusicianOverview : VisualElement
 {
-
-    private Image img_musician;
     private Label lbl_name;
     private Label lbl_instrument;
     private Button btn_fire;
@@ -13,9 +11,6 @@ public class MusicianOverview : VisualElement
     public MusicianOverview(VisualTreeAsset template)
     {
         template.CloneTree(this);
-
-        // image
-        img_musician = this.Q<Image>("img_musician");
         // name
         lbl_name = this.Q<Label>("lbl_name");
         // instrument
@@ -33,7 +28,6 @@ public class MusicianOverview : VisualElement
         lbl_name.text = musician.Name;
         // set instrument
         lbl_instrument.text = musician.InstrumentType.ToString();
-        // TODO: set image
     }
 
     public void FireMusician(ClickEvent evt)

@@ -10,7 +10,7 @@ public class EvaluationUI : MonoBehaviour
     [SerializeField]
     private VisualTreeAsset currenciesAsset;
     private Label lbl_performance;
-    private ListView liv_requirement_performance;
+    private VisualElement vel_requirement_performance;
     private Label lbl_gained_money;
     private Label lbl_gained_reputation;
     private Button btn_next_gig;
@@ -23,7 +23,7 @@ public class EvaluationUI : MonoBehaviour
         // performance
         lbl_performance = root.Q<Label>("lbl_performance");
         // list requirement performance
-        liv_requirement_performance = root.Q<ListView>("liv_requirement_performance");
+        vel_requirement_performance = root.Q<VisualElement>("vel_requirement_performance");
         // gained money
         lbl_gained_money = root.Q<Label>("lbl_gained_money");
         // gained reputation
@@ -50,7 +50,13 @@ public class EvaluationUI : MonoBehaviour
         // get performance
         Performance performance = RunManager.Instance.GigPerformance;
         // show requirement scores
-        SetupRequirementList(liv_requirement_performance, performance.RequirementScores);
+        vel_requirement_performance.Clear();
+        foreach (GigRequirementResult requirementResult in performance.RequirementScores)
+        {
+            PerformanceRequirementEvaluation evaluation = new PerformanceRequirementEvaluation(performanceRequirementEvaluationAsset);
+            vel_requirement_performance.Add(evaluation);
+            evaluation.ShowEvaluation(requirementResult, performance.PerformedGigOffer.Tier);
+        }
         // show performance
         lbl_performance.text = $"performance: {performance.OverallPerformance.PercentageValue}/100%";
         lbl_gained_money.text = $"gained money: {performance.MoneyReward}/{performance.PerformedGigOffer.MoneyReward}€";
@@ -60,23 +66,6 @@ public class EvaluationUI : MonoBehaviour
         {
             btn_next_gig.style.display = DisplayStyle.None;
         }
-    }
-
-    private void SetupRequirementList(ListView listView, List<GigRequirementResult> requirementScores)
-    {
-        // sort by importance
-        requirementScores.Sort((left, right) => EnumValues.GigRequirementImportanceValues[right.Requirement.Importance].CompareTo(EnumValues.GigRequirementImportanceValues[left.Requirement.Importance]));
-        // set list to itemsource for requirement list
-        listView.itemsSource = null;
-        listView.makeItem = () => {
-            return new PerformanceRequirementEvaluation(performanceRequirementEvaluationAsset);
-        };
-        listView.bindItem = (element, index) =>
-        {
-            ((PerformanceRequirementEvaluation)element).ShowEvaluation(requirementScores[index]);
-        };
-        listView.itemsSource = requirementScores;
-        listView.Rebuild();
     }
 
     private void NextGig(ClickEvent evt)

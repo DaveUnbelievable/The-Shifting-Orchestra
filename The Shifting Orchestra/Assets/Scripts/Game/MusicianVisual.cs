@@ -13,10 +13,12 @@ public class MusicianVisual : MonoBehaviour
 
     void Start()
     {
-        OrchestraManager.Instance.TempoChanged += () =>
-        {
-            SetAnimationSpeed(OrchestraManager.Instance.Tempo);
-        };
+        OrchestraManager.Instance.TempoChanged += SetAnimationSpeed;
+    }
+
+    void OnDestroy()
+    {
+        OrchestraManager.Instance.TempoChanged -= SetAnimationSpeed;
     }
 
     public void SetMusician(Musician musician)
@@ -106,14 +108,14 @@ public class MusicianVisual : MonoBehaviour
         }
     }
 
-    public void SetAnimationSpeed(Enums.AudioClipSpeed speed)
+    public void SetAnimationSpeed()
     {
         float speedAnimationValue = 1;
-        if (speed == Enums.AudioClipSpeed.SLOW)
+        if (OrchestraManager.Instance.Tempo == Enums.AudioClipSpeed.SLOW)
         {
             speedAnimationValue = 0.5f;
         }
-        else if (speed == Enums.AudioClipSpeed.FAST)
+        else if (OrchestraManager.Instance.Tempo == Enums.AudioClipSpeed.FAST)
         {
             speedAnimationValue = 1.5f;
         }

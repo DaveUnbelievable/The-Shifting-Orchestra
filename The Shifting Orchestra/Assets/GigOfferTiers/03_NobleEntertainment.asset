@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e770590013271745a7a1be10e706fe5, type: 3}
+  m_Name: 03_NobleEntertainment
+  m_EditorClassIdentifier: Assembly-CSharp::GigOfferTier
+  TierName: Noble Entertainment
+  MinReputation: 40
+  MaxReputation: 70
+  TierColor: {r: 0.33552864, g: 0.49056602, b: 0.35461017, a: 1}
+  InstrumentProminenceTexts:
+  - MinProminence: 0
+    MaxProminence: 24
+    Text: The audience claims they can hear the [instrument] even when it's not playing.
+      We'd rather not test that theory.
+  - MinProminence: 25
+    MaxProminence: 49
+    Text: The noble guests requested a discreet [instrument]. Apparently, subtlety
+      is fashionable this season.
+  - MinProminence: 50
+    MaxProminence: 74
+    Text: The baron loves the [instrument]. His wife thinks he's obsessed. A healthy
+      middle ground is required.
+  - MinProminence: 75
+    MaxProminence: 100
+    Text: The baroness insists that the [instrument] must be heard clearly. Apparently,
+      she's a huge fan.
+  SpeedTexts:
+  - Speed: 0
+    Text: The baroness insists that her guests have enough time to appreciate every
+      note.
+  - Speed: 1
+    Text: The noble guests expect a polished performance. Nothing too wild, please.
+  - Speed: 2
+    Text: The baron has a hunting party scheduled afterwards. He'd like his music
+      served at speed.
+  VolumeTexts:
+  - MinVolume: 50
+    MaxVolume: 59
+    Text: The baroness enjoys her music almost as much as she enjoys whispering.
+      Keep it very quiet.
+  - MinVolume: 60
+    MaxVolume: 69
+    Text: The guests prefer their entertainment tasteful and discreet. No need to
+      shake the silverware.
+  - MinVolume: 70
+    MaxVolume: 79
+    Text: The noble guests expect a full, rich sound. Make sure the performance fills
+      the hall.
+  - MinVolume: 80
+    MaxVolume: 89
+    Text: The baron has requested a powerful performance. Apparently, he likes to
+      feel the music in his chest.
+  - MinVolume: 90
+    MaxVolume: 100
+    Text: The baron has expensive crystal glasses. He wants to see if they can survive
+      the performance.
+  OrchestraSizeText: The baron has invited half the aristocracy. He expects at least
+    [requirement] musicians to make the occasion suitably extravagant.

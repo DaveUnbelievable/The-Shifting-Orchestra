@@ -1,16 +1,24 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:VisualElement name="vel_main_menu_outer" style="flex-grow: 1; align-items: center; justify-content: center; background-color: rgba(34, 34, 34, 0.922);">
-        <ui:VisualElement name="vel_main_menu_inner" style="flex-grow: 1; align-items: center; justify-content: center;">
-            <ui:Label text="The Shifting Orchestra" name="lbl_game_name" style="padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; margin-top: 50px; margin-right: 50px; margin-bottom: 50px; margin-left: 50px; font-size: 80px; color: rgb(219, 219, 219);"/>
-            <ui:Button text="Start Run" name="btn_start_run" style="font-size: 40px; padding-right: 20px; padding-left: 20px; margin-top: 10px; margin-right: 10px; margin-bottom: 10px; margin-left: 10px;"/>
-            <ui:VisualElement name="vel_highscore_outer" style="flex-grow: 0; flex-direction: row; align-items: center; justify-content: flex-start;">
-                <ui:Label text="Highscore:" name="lbl_highscore" style="color: rgb(219, 219, 219);"/>
+    <ui:VisualElement name="vel_main_menu" style="flex-grow: 1; align-items: center; justify-content: center; background-color: rgb(212, 206, 189); padding-left: 50px; padding-right: 50px;">
+        <ui:Image name="img_logo" source="project://database/Assets/Sprites/UI/logo.png?fileID=2800000&amp;guid=173efa3e0d2aca94bac5d1b9974ff7b8&amp;type=3#logo" tint-color="rgb(255, 255, 255)"/>
+        <ui:VisualElement name="vel_menu" style="flex-grow: 0; flex-direction: row;">
+            <ui:VisualElement name="vel_buttons" style="margin-top: 0; margin-right: 100px; margin-bottom: 0; margin-left: 0; padding-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px; justify-content: space-around; min-height: 150px;">
+                <ui:Button text="START" name="btn_start_run"/>
+                <ui:Button text="CLOSE" name="btn_end_game" style="align-self: auto;"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="vel_highscore_outer" style="flex-grow: 0; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;">
+                <ui:Label text="&lt;u&gt;Highscore&lt;/u&gt;" name="lbl_highscore" style="color: rgb(0, 0, 0); -unity-font-style: bold; -unity-text-auto-size: none; margin-bottom: 15px;"/>
                 <ui:VisualElement name="vel_highscore_inner" style="flex-grow: 1;">
-                    <ui:Label text="highscore money" name="lbl_highscore_money" style="color: rgb(219, 219, 219);"/>
-                    <ui:Label text="highscore reputation" name="lbl_highscore_reputation" style="color: rgb(219, 219, 219);"/>
+                    <ui:VisualElement name="vel_highscore_money" style="flex-direction: row; margin-bottom: 10px;">
+                        <ui:Image name="img_money" source="project://database/Assets/Sprites/UI/money_icon.png?fileID=2800000&amp;guid=65ac2341dd4136348a6d745c841237d3&amp;type=3#money_icon" tint-color="rgb(231, 212, 60)" style="width: 30px; height: 30px; margin-right: 10px;"/>
+                        <ui:Label text="highscore money" name="lbl_highscore_money" style="color: rgb(0, 0, 0); padding-bottom: 5px;"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="vel_highscore_reputation" style="flex-direction: row;">
+                        <ui:Image name="img_reputation" source="project://database/Assets/Sprites/UI/reputation_icon.png?fileID=2800000&amp;guid=d4b5ba3f2aa85fd42a2411100d62d693&amp;type=3#reputation_icon" tint-color="rgb(128, 96, 181)" style="width: 30px; height: 30px; margin-right: 10px;"/>
+                        <ui:Label text="highscore reputation" name="lbl_highscore_reputation" style="color: rgb(0, 0, 0);"/>
+                    </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:Button text="Close" name="btn_end_game" style="align-self: flex-end;"/>
     </ui:VisualElement>
 </ui:UXML>

@@ -16,7 +16,7 @@ public class GigOffersUI : MonoBehaviour
         
         vel_gig_offers = root.Q<VisualElement>("vel_gig_offers");
         btn_reroll_gig_offers = root.Q<Button>("btn_reroll_gig_offers");
-        btn_reroll_gig_offers.text = $"Reroll for {GameDatabase.Instance.GigOfferRerollBaseCost}€";
+        btn_reroll_gig_offers.text = $"REROLL FOR {GameDatabase.Instance.GigOfferRerollBaseCost}€";
         btn_reroll_gig_offers.RegisterCallback<ClickEvent>(RerollGigOffers);
         
         RunManager.Instance.StateChanged += (state) =>

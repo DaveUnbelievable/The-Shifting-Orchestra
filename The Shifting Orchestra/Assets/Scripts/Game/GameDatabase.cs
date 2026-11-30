@@ -72,4 +72,7 @@ public class GameDatabase : MonoBehaviour
     public List<string> MaleFirstNames;
     public List<string> FemaleFirstNames;
     public List<string> LastNames;
+    // phrase to replace with instrument
+    public string ProminenceTextsInstrumentReplacePhrase = "[instrument]";
+    public string RequirementReplacePhrase = "[requirement]";
 }

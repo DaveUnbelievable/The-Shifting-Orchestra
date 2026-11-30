@@ -1,0 +1,73 @@
+:root {
+}
+
+.unity-tab__header {
+    background-color: rgba(0, 0, 0, 0.353);
+    flex-grow: 1;
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-left-color: rgba(255, 255, 255, 0.392);
+    border-right-color: rgba(0, 0, 0, 0.392);
+    border-top-color: rgba(0, 0, 0, 0.392);
+    border-bottom-color: rgba(255, 255, 255, 0.392);
+    justify-content: center;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+    margin-top: 0;
+    margin-right: 5px;
+    margin-bottom: 0;
+    margin-left: 5px;
+}
+
+.unity-tab-view__header-container {
+    flex-grow: 1;
+    margin-top: 5px;
+    margin-right: 5px;
+    margin-bottom: 5px;
+    margin-left: 5px;
+}
+
+.unity-tab__header:checked {
+    background-color: rgba(0, 0, 0, 0.784);
+    border-left-color: rgba(0, 0, 0, 0.392);
+    border-right-color: rgba(255, 255, 255, 0.392);
+    border-top-color: rgba(255, 255, 255, 0.392);
+    border-bottom-color: rgba(0, 0, 0, 0.392);
+}
+
+.unity-tab__header-underline {
+    display: none;
+}
+
+.unity-tab__header > .unity-tab__header-label {
+    color: rgb(255, 255, 255);
+}
+
+#tab_orchestra .unity-base-field__label {
+    min-width: 180px;
+    font-size: 20px;
+    -unity-text-align: middle-left;
+}
+
+#tab_orchestra .unity-base-field__input {
+    background-color: rgba(0, 0, 0, 0.118);
+    margin-top: 3px;
+    margin-right: 0;
+    margin-bottom: 3px;
+    margin-left: 0;
+    min-height: 50px;
+}
+
+#tab_orchestra .unity-base-popup-field__text {
+    font-size: 20px;
+}
+
+
+
+#tab_orchestra .unity-base-slider__input {
+    background-color: rgba(0, 0, 0, 0);
+}

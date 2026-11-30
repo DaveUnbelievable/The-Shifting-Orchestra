@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e770590013271745a7a1be10e706fe5, type: 3}
+  m_Name: 01_LocalEntertainment
+  m_EditorClassIdentifier: Assembly-CSharp::GigOfferTier
+  TierName: Local Entertainment
+  MinReputation: 0
+  MaxReputation: 30
+  TierColor: {r: 0.5660378, g: 0.5660378, b: 0.5660378, a: 1}
+  InstrumentProminenceTexts:
+  - MinProminence: 0
+    MaxProminence: 24
+    Text: Last time the [instrument] played, someone in the audience asked if we
+      were having a moment of silence.
+  - MinProminence: 25
+    MaxProminence: 49
+    Text: Our tavern owner requested tasteful background music. The [instrument]
+      should be audible, but never distracting.
+  - MinProminence: 50
+    MaxProminence: 74
+    Text: The villagers have requested a good, honest performance of the [instrument].
+      No complaints, no surprises.
+  - MinProminence: 75
+    MaxProminence: 100
+    Text: The [instrument] once interrupted the village elder's speech. He's still
+      a fan. Give the audience what they want.
+  SpeedTexts:
+  - Speed: 0
+    Text: The tavern regulars have had a long day. Even the music should take it
+      easy.
+  - Speed: 1
+    Text: The locals appreciate a good tune. No need to get carried away.
+  - Speed: 2
+    Text: Old Bernard has had three ales and is already dancing on the tables. Keep
+      up!
+  VolumeTexts:
+  - MinVolume: 50
+    MaxVolume: 59
+    Text: The innkeeper's baby is finally asleep. The orchestra should keep it that
+      way.
+  - MinVolume: 60
+    MaxVolume: 69
+    Text: The regulars would like to enjoy their drinks and conversations without
+      shouting.
+  - MinVolume: 70
+    MaxVolume: 79
+    Text: The tavern is packed tonight. Make sure everyone can hear the music.
+  - MinVolume: 80
+    MaxVolume: 89
+    Text: The locals have had a few ales and are demanding something LOUD!
+  - MinVolume: 90
+    MaxVolume: 100
+    Text: The neighbouring village complained about last year's performance. Let's
+      see if they can hear this one too.
+  OrchestraSizeText: The tavern owner insists that at least [requirement] musicians
+    are needed to make this a proper evening. Apparently, three wasn't enough last
+    time.

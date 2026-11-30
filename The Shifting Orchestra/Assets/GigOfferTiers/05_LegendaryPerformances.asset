@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e770590013271745a7a1be10e706fe5, type: 3}
+  m_Name: 05_LegendaryPerformances
+  m_EditorClassIdentifier: Assembly-CSharp::GigOfferTier
+  TierName: Legendary Performance
+  MinReputation: 80
+  MaxReputation: 100
+  TierColor: {r: 0.615574, g: 0.40806338, b: 0.6603774, a: 1}
+  InstrumentProminenceTexts:
+  - MinProminence: 0
+    MaxProminence: 24
+    Text: Our lead sponsor has a personal grudge against the [instrument]. Until
+      further notice, complete silence is preferred.
+  - MinProminence: 25
+    MaxProminence: 49
+    Text: The international audience requested a little [instrument] in their evening
+      entertainment. Just enough to feel cultured.
+  - MinProminence: 50
+    MaxProminence: 74
+    Text: The [instrument] has gained a small following among the audience. Mostly
+      relatives, but they want to hear it properly.
+  - MinProminence: 75
+    MaxProminence: 100
+    Text: The audience has bought tickets specifically for the [instrument]. Make
+      sure nobody misses its performance.
+  SpeedTexts:
+  - Speed: 0
+    Text: The critics demand a performance so graceful that time itself seems to
+      stand still.
+  - Speed: 1
+    Text: The international music council expects nothing less than absolute perfection.
+  - Speed: 2
+    Text: The audience travelled halfway across the kingdom for a legendary performance.
+      Don't let them get bored!
+  VolumeTexts:
+  - MinVolume: 50
+    MaxVolume: 59
+    Text: The world's leading critics have gathered to appreciate the finest details.
+      Even the faintest notes must be heard.
+  - MinVolume: 60
+    MaxVolume: 69
+    Text: The international music council demands an exceptionally refined and restrained
+      performance.
+  - MinVolume: 70
+    MaxVolume: 79
+    Text: The grand concert hall deserves a perfectly balanced sound. Every seat
+      must be equally blessed.
+  - MinVolume: 80
+    MaxVolume: 89
+    Text: The audience has travelled from distant kingdoms. They expect a truly magnificent
+      sound.
+  - MinVolume: 90
+    MaxVolume: 100
+    Text: The royal families of five kingdoms are attending. We want all five kingdoms
+      to remember this performance. And possibly their neighbours.
+  OrchestraSizeText: The grand concert hall is sold out! The critics expect at least
+    [requirement] musicians. Anything less would be an international embarrassment.

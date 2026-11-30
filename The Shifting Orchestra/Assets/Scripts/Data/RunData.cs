@@ -6,6 +6,6 @@ public class RunData : ScriptableObject
 {
     [SerializeField, DontCreateProperty] public int CurrentMoney;
     [SerializeField, DontCreateProperty] public int CurrentReputation;
-    [CreateProperty] public string CurrentMoneyText => $"Money: {CurrentMoney}€";
-    [CreateProperty] public string CurrentReputationText => $"Reputation: {CurrentReputation}";
+    [CreateProperty] public string CurrentMoneyText => CurrentMoney.ToString() + "€";
+    [CreateProperty] public string CurrentReputationText => CurrentReputation.ToString();
 }

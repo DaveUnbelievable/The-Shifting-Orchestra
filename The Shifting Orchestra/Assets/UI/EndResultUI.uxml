@@ -1,8 +1,13 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:VisualElement name="vel_end_result" style="flex-grow: 1;">
-        <ui:Label text="run ended" name="lbl_run_ended"/>
-        <ui:Label text="final money" name="lbl_final_money"/>
-        <ui:Label text="final reputation" name="lbl_final_reputation"/>
-        <ui:Button text="end run" name="btn_end_run"/>
+    <ui:Template name="Currencies" src="project://database/Assets/UI/UIElements/Currencies.uxml?fileID=9197481963319205126&amp;guid=9207fb8d74263ac4cbe2c4ad18175cb3&amp;type=3#Currencies"/>
+    <ui:VisualElement name="vel_end_result" style="flex-grow: 1; background-color: rgb(212, 206, 189);">
+        <ui:VisualElement name="vel_above" style="justify-content: space-between; align-items: center; flex-direction: row; padding-top: 20px; padding-right: 20px; padding-bottom: 20px; padding-left: 20px; flex-shrink: 0; background-color: rgb(212, 206, 189);">
+            <ui:Label text="RESULT" name="lbl_result" enable-rich-text="true" style="font-size: 40px; -unity-font-style: bold; flex-grow: 1;"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="vel_result" style="flex-grow: 1; background-color: rgba(0, 0, 0, 0.086); padding-top: 20px; padding-right: 20px; padding-bottom: 20px; padding-left: 20px; align-items: center; justify-content: center;">
+            <ui:Label text="run ended" name="lbl_run_ended" style="font-size: 30px;"/>
+            <ui:Instance template="Currencies" name="cur_currencies" style="margin-right: 0; margin-top: 20px; margin-bottom: 20px;"/>
+            <ui:Button text="FINISH RUN" name="btn_end_run"/>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

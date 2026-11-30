@@ -50,6 +50,7 @@ public class RunManager : MonoBehaviour
     private int _currentGigIndex;
 
     public List<OrchestraUpgrade> Upgrades = new List<OrchestraUpgrade>();
+    public List<GigOfferTier> GigOfferTiers = new List<GigOfferTier>();
 
 
     public Action<Enums.RunState> StateChanged;
@@ -152,6 +153,8 @@ public class RunManager : MonoBehaviour
 
                 break;
             case Enums.RunState.EVALUATION:
+
+                MusicManager.Instance.StopMusic();
 
                 break;
             case Enums.RunState.END:

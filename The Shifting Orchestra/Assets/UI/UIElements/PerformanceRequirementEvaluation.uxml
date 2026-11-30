@@ -1,7 +1,7 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:VisualElement name="vel_evaluation" style="flex-grow: 1; flex-direction: row;">
-        <ui:Label text="requirement:" name="lbl_requirement"/>
+        <ui:Label text="requirement:" name="lbl_requirement" style="white-space: normal;"/>
         <ui:Label text="-25" name="lbl_deduction" style="color: rgb(219, 20, 20);"/>
-        <ui:Image name="img_checkmark" style="width: 10px; height: 10px; background-color: rgb(76, 192, 28); margin-top: 5px; margin-right: 5px; margin-bottom: 5px; margin-left: 5px;"/>
+        <ui:Image name="img_checkmark" source="project://database/Assets/Sprites/UI/checkmark_icon.png?fileID=2800000&amp;guid=76b19e2e81196a54a976d58141ad72f7&amp;type=3#checkmark_icon" tint-color="rgb(81, 180, 31)" style="width: 20px; height: 20px; margin-top: 0; margin-right: 5px; margin-bottom: 0; margin-left: 5px;"/>
     </ui:VisualElement>
 </ui:UXML>

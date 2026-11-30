@@ -1,8 +1,10 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 public class GigOfferCard : VisualElement
 {
+    private VisualElement vel_gig_offer;
     private Label lbl_gig_offer;
     private Label lbl_requirements;
     private Label lbl_money_reward;
@@ -14,6 +16,8 @@ public class GigOfferCard : VisualElement
     {
         template.CloneTree(this);
 
+        // root element
+        vel_gig_offer = this.Q<VisualElement>("vel_gig_offer");
         // gig offer
         lbl_gig_offer = this.Q<Label>("lbl_gig_offer");
         // requirements
@@ -30,11 +34,15 @@ public class GigOfferCard : VisualElement
     public void ShowGigOffer(GigOffer gigOffer)
     {
         this.gigOffer = gigOffer;
+        // show title
+        lbl_gig_offer.text = gigOffer.Tier.TierName;
+        // background color
+        vel_gig_offer.style.backgroundColor = gigOffer.Tier.TierColor;
         // show requirements
         string allRequirements = "Requirements:\n";
         foreach (GigRequirement requirement in gigOffer.Requirements)
         {
-            allRequirements += $"{requirement.GetRequirementText()}\n";
+            allRequirements += $"{requirement.GetRequirementText(gigOffer.Tier)}\n";
         }
         lbl_requirements.text = allRequirements;
         // show money

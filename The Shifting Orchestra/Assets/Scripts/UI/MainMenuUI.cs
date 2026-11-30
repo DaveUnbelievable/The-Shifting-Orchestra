@@ -42,8 +42,8 @@ public class MainMenuUI : MonoBehaviour
             reputationHighscore = PlayerPrefs.GetInt(GameDatabase.Instance.prefsReputationHighscore);
         }
         // show highscore
-        lbl_highscore_money.text = $"Money: {moneyHighscore}€";
-        lbl_highscore_reputation.text = $"Reputation: {reputationHighscore}";
+        lbl_highscore_money.text = moneyHighscore.ToString() + "€";
+        lbl_highscore_reputation.text = reputationHighscore.ToString();
     }
 
     private void StartRun(ClickEvent evt)

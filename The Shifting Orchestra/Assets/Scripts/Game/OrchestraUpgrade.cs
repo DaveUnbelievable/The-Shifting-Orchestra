@@ -1,4 +1,3 @@
-using System;
 using Unity.Properties;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -15,7 +14,7 @@ public class OrchestraUpgrade : ScriptableObject
     [SerializeField, CreateProperty] public Sprite UpgradeImage;
     [CreateProperty] public string UpgradeHeadline => EnumValues.OrchestraUpgradeHeadlines[Upgrade];
     [CreateProperty] public string UpgradeButtonText => $"Upgrade {DynamicUpgradeCost}€";
-    [CreateProperty] public string UpgradesLeftText => $"Upgrades left: {AmountUpgradesLeft}";
+    [CreateProperty] public string UpgradesLeftText => $"{AmountUpgradesLeft}/{AmountUpgrades}";
     [HideInInspector, DontCreateProperty] public float upgradeMultiplier = 1;
     [HideInInspector] public int DynamicUpgradeCost => Mathf.FloorToInt(BaseUpgradeCost * upgradeMultiplier);
     [HideInInspector, CreateProperty] public int AmountUpgradesLeft;

@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e770590013271745a7a1be10e706fe5, type: 3}
+  m_Name: 02_TownEvents
+  m_EditorClassIdentifier: Assembly-CSharp::GigOfferTier
+  TierName: Town Event
+  MinReputation: 20
+  MaxReputation: 50
+  TierColor: {r: 0.3615611, g: 0.43214485, b: 0.6132076, a: 1}
+  InstrumentProminenceTexts:
+  - MinProminence: 0
+    MaxProminence: 24
+    Text: The audience enjoys knowing the [instrument] is there. They just don't
+      particularly enjoy hearing it.
+  - MinProminence: 25
+    MaxProminence: 49
+    Text: The town council enjoys the [instrument], provided it doesn't interrupt
+      their conversations.
+  - MinProminence: 50
+    MaxProminence: 74
+    Text: The audience has submitted a formal request for more [instrument]. The
+      town council has approved a reasonable amount.
+  - MinProminence: 75
+    MaxProminence: 100
+    Text: The audience has specifically requested the [instrument]. Some have even
+      brought signs. Don't disappoint them.
+  SpeedTexts:
+  - Speed: 0
+    Text: The mayor wants a relaxing afternoon. There's no need to rush anywhere.
+  - Speed: 1
+    Text: The town council expects a lively but respectable performance.
+  - Speed: 2
+    Text: The annual town festival is in full swing. The dancers are getting impatient!
+  VolumeTexts:
+  - MinVolume: 50
+    MaxVolume: 59
+    Text: The mayor has requested a peaceful opening ceremony. Please, no unnecessary
+      noise.
+  - MinVolume: 60
+    MaxVolume: 69
+    Text: The town council appreciates subtle entertainment. They still need to hear
+      it, though.
+  - MinVolume: 70
+    MaxVolume: 79
+    Text: The town square is full. Everyone deserves to hear the performance.
+  - MinVolume: 80
+    MaxVolume: 89
+    Text: The festival committee wants the music to be heard from every corner of
+      town.
+  - MinVolume: 90
+    MaxVolume: 100
+    Text: The mayor wants to make sure that even the people who stayed home know
+      what they're missing.
+  OrchestraSizeText: The mayor wants at least [requirement] musicians on stage. He
+    has invited the entire town and doesn't want to look cheap.
