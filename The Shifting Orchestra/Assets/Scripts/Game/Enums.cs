@@ -99,5 +99,6 @@ public static class Enums
         HAIR,
         CLOTHING,
         SHOE,
+        CLOTHING_SECONDARY,
     }
 }

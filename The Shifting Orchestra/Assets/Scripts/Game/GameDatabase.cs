@@ -57,12 +57,17 @@ public class GameDatabase : MonoBehaviour
     public float VolumeMax = 100;
     // skin colors
     public List<Color> SkinColors;
+    public Color ConductorSkinColor;
     // hair colors
     public List<Color> HairColors;
+    public Color ConductorHairColor;
     // clothing colors
     public List<Color> ClothingColors;
+    public Color ConductorClothingColor;
+    public Color ConductorClothingColorSecondary;
     // shoe colors
     public List<Color> ShoeColors;
+    public Color ConductorShoeColor;
     // musician first and last names
     public List<string> MaleFirstNames;
     public List<string> FemaleFirstNames;
