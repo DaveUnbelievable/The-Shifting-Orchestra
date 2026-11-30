@@ -38,9 +38,6 @@ TagManager:
   - 
   - 
   m_SortingLayers:
-  - name: Audience
-    uniqueID: 1083807927
-    locked: 0
   - name: Stage
     uniqueID: 3169389289
     locked: 0
@@ -49,6 +46,9 @@ TagManager:
     locked: 0
   - name: Curtain
     uniqueID: 4163233815
+    locked: 0
+  - name: Audience
+    uniqueID: 1083807927
     locked: 0
   - name: Default
     uniqueID: 0

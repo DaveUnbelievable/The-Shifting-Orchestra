@@ -145,7 +145,7 @@ SortingGroup:
   m_GameObject: {fileID: 10269028}
   m_Enabled: 1
   m_SortingLayerID: -1125578007
-  m_SortingLayer: -3
+  m_SortingLayer: -4
   m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
@@ -163,6 +163,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2065905893}
+  - {fileID: 813406519}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &42871173
@@ -1028,8 +1029,8 @@ Transform:
   m_GameObject: {fileID: 689651210}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 30, y: 25, z: 1}
+  m_LocalPosition: {x: 0, y: -9, z: 0}
+  m_LocalScale: {x: 30, y: 9, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1827990779}
@@ -1191,7 +1192,7 @@ Transform:
   m_LocalScale: {x: 30, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1827990779}
+  m_Father: {fileID: 10269030}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &813406520
 SpriteRenderer:
@@ -1656,7 +1657,7 @@ SortingGroup:
   m_GameObject: {fileID: 1311056227}
   m_Enabled: 1
   m_SortingLayerID: 225223131
-  m_SortingLayer: -2
+  m_SortingLayer: -3
   m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
@@ -2339,9 +2340,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudienceGenerator
   ViewerPrefab: {fileID: 8864322770846642512, guid: 954939558b0e12640ad03e23c7e630f1, type: 3}
-  viewersPerRow: 10
-  rowDistance: 2.1
-  viewerDistance: 1.1
+  viewersPerRow: 40
+  rowDistance: 1.5
+  viewerDistance: 0.75
+  randomVerticalOffset: 0.25
+  randomColors:
+  - {r: 0.019607844, g: 0.019607844, b: 0.019607844, a: 1}
+  - {r: 0.023529412, g: 0.023529412, b: 0.023529412, a: 1}
+  - {r: 0.02745098, g: 0.02745098, b: 0.02745098, a: 1}
 --- !u!1 &1592030202
 GameObject:
   m_ObjectHideFlags: 0
@@ -2386,7 +2392,7 @@ SortingGroup:
   m_GameObject: {fileID: 1592030202}
   m_Enabled: 1
   m_SortingLayerID: -131733481
-  m_SortingLayer: -1
+  m_SortingLayer: -2
   m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
@@ -2631,7 +2637,7 @@ SortingGroup:
   m_GameObject: {fileID: 1827990777}
   m_Enabled: 1
   m_SortingLayerID: 1083807927
-  m_SortingLayer: -4
+  m_SortingLayer: -1
   m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
@@ -2649,7 +2655,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 689651211}
-  - {fileID: 813406519}
   - {fileID: 1528801500}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
