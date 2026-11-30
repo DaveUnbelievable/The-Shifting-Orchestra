@@ -65,6 +65,10 @@ public class MusicManager : MonoBehaviour
 
     }
 
+    public void StopMusic()
+    {
+        RemoveAllAudioSources();
+    }
 
     private IEnumerator WaitForAudioToFinish()
     {
