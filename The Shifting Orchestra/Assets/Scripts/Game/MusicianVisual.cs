@@ -11,6 +11,14 @@ public class MusicianVisual : MonoBehaviour
 
     private Musician musician;
 
+    void Start()
+    {
+        OrchestraManager.Instance.TempoChanged += () =>
+        {
+            SetAnimationSpeed(OrchestraManager.Instance.Tempo);
+        };
+    }
+
     public void SetMusician(Musician musician)
     {
         this.musician = musician;
@@ -98,10 +106,19 @@ public class MusicianVisual : MonoBehaviour
         }
     }
 
-    public void SetAnimationSpeed(float value)
+    public void SetAnimationSpeed(Enums.AudioClipSpeed speed)
     {
+        float speedAnimationValue = 1;
+        if (speed == Enums.AudioClipSpeed.SLOW)
+        {
+            speedAnimationValue = 0.5f;
+        }
+        else if (speed == Enums.AudioClipSpeed.FAST)
+        {
+            speedAnimationValue = 1.5f;
+        }
         Animator animator = GetComponent<Animator>();
-        animator.SetFloat("animation_speed", value);
+        animator.SetFloat("animation_speed", speedAnimationValue);
     }
 }
 

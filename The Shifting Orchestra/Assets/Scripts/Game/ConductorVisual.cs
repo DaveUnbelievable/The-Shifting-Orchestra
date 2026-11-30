@@ -5,9 +5,12 @@ public class ConductorVisual : MonoBehaviour
 {
     public List<MusicianVisualPart> Parts;
 
-
     void Start()
     {
+        OrchestraManager.Instance.TempoChanged += () =>
+        {
+            SetAnimationSpeed(OrchestraManager.Instance.Tempo);
+        };
         // show each part in correct color
         foreach (MusicianVisualPart part in Parts)
         {
@@ -36,9 +39,18 @@ public class ConductorVisual : MonoBehaviour
         }
     }
 
-    public void SetAnimationSpeed(float value)
+    public void SetAnimationSpeed(Enums.AudioClipSpeed speed)
     {
+        float speedAnimationValue = 1;
+        if (speed == Enums.AudioClipSpeed.SLOW)
+        {
+            speedAnimationValue = 0.5f;
+        }
+        else if (speed == Enums.AudioClipSpeed.FAST)
+        {
+            speedAnimationValue = 1.5f;
+        }
         Animator animator = GetComponent<Animator>();
-        animator.SetFloat("animation_speed", value);
+        animator.SetFloat("animation_speed", speedAnimationValue);
     }
 }

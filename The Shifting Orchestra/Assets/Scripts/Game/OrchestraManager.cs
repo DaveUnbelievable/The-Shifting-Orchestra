@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -18,9 +19,20 @@ public class OrchestraManager : MonoBehaviour
     #endregion
 
     public Enums.AudioClipKey Key;
-    public Enums.AudioClipSpeed Tempo;
+    private Enums.AudioClipSpeed _tempo;
+    public Enums.AudioClipSpeed Tempo
+    {
+        get { return _tempo; }
+        set
+        {
+            _tempo = value;
+            TempoChanged?.Invoke();
+        }
+    }
 
     public Dictionary<Enums.InstrumentType, InstrumentGroup> InstrumentGroups;
+
+    public Action TempoChanged;
 
     public void CreateStartingOrchestra()
     {
