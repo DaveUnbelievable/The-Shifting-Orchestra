@@ -49,6 +49,7 @@ public class EvaluationUI : MonoBehaviour
 
     private void ShowEvaluation()
     {
+        btn_next_gig.style.display = DisplayStyle.Flex;
         // get performance
         Performance performance = RunManager.Instance.GigPerformance;
         // show requirement scores
