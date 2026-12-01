@@ -1,7 +1,23 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:VisualElement name="vel_evaluation" style="flex-grow: 1; flex-direction: row;">
-        <ui:Label text="requirement:" name="lbl_requirement" style="white-space: normal;"/>
-        <ui:Label text="-25" name="lbl_deduction" style="color: rgb(219, 20, 20);"/>
-        <ui:Image name="img_checkmark" source="project://database/Assets/Sprites/UI/checkmark_icon.png?fileID=2800000&amp;guid=76b19e2e81196a54a976d58141ad72f7&amp;type=3#checkmark_icon" tint-color="rgb(81, 180, 31)" style="width: 20px; height: 20px; margin-top: 0; margin-right: 5px; margin-bottom: 0; margin-left: 5px;"/>
+    <ui:VisualElement name="vel_evaluation" style="flex-direction: row; align-items: center; justify-content: space-between; flex-grow: 1;">
+        <ui:VisualElement style="flex-grow: 0; margin-right: 10px; margin-top: 10px; margin-bottom: 10px; margin-left: 10px; padding-right: 0; min-width: 30px; flex-direction: row;">
+            <ui:VisualElement style="flex-grow: 1; flex-direction: row; margin-bottom: 10px; justify-content: center;">
+                <ui:Image name="img_requirement_icon_orchestra_size" source="project://database/Assets/Sprites/UI/orchestra_size_icon.png?fileID=2800000&amp;guid=0143a1c8a848064438ae2984476278b2&amp;type=3#orchestra_size_icon" tint-color="rgba(0, 0, 0, 0.47)" style="width: 30px; height: 30px; min-width: 30px; display: flex;"/>
+                <ui:Image name="img_requirement_icon_instrument_prominence" source="project://database/Assets/Sprites/UI/spotlight_icon.png?fileID=2800000&amp;guid=2500af4d259e64a489f189762edf6317&amp;type=3#spotlight_icon" tint-color="rgba(0, 0, 0, 0.47)" style="width: 30px; height: 30px; min-width: 30px; display: flex;"/>
+                <ui:Image name="img_requirement_icon_volume" source="project://database/Assets/Sprites/UI/volume_icon.png?fileID=2800000&amp;guid=4f884f80369cab34ea5adc27e03176dc&amp;type=3#volume_icon" tint-color="rgba(0, 0, 0, 0.47)" style="width: 30px; height: 30px; min-width: 30px; display: flex;"/>
+                <ui:Image name="img_requirement_icon_tempo" source="project://database/Assets/Sprites/UI/metronome_icon.png?fileID=2800000&amp;guid=cb0e5f2186259b541b86525434b52533&amp;type=3#metronome_icon" tint-color="rgba(0, 0, 0, 0.47)" style="width: 30px; height: 30px; min-width: 30px;"/>
+            </ui:VisualElement>
+            <ui:VisualElement style="flex-grow: 1; flex-direction: row; justify-content: center;">
+                <ui:Image name="img_exclamation_mark_1" source="project://database/Assets/Sprites/UI/exclamation_mark_icon.png?fileID=2800000&amp;guid=1a263a315d1b8374e918e88c2f4ee1f3&amp;type=3#exclamation_mark_icon" tint-color="rgba(0, 0, 0, 0.47)" style="width: 20px; height: 30px; min-width: 20px;"/>
+                <ui:Image name="img_exclamation_mark_2" source="project://database/Assets/Sprites/UI/exclamation_mark_icon.png?fileID=2800000&amp;guid=1a263a315d1b8374e918e88c2f4ee1f3&amp;type=3#exclamation_mark_icon" tint-color="rgba(0, 0, 0, 0.47)" style="width: 20px; height: 30px; min-width: 20px;"/>
+                <ui:Image name="img_exclamation_mark_3" source="project://database/Assets/Sprites/UI/exclamation_mark_icon.png?fileID=2800000&amp;guid=1a263a315d1b8374e918e88c2f4ee1f3&amp;type=3#exclamation_mark_icon" tint-color="rgba(0, 0, 0, 0.47)" style="width: 20px; height: 30px; min-width: 20px;"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label text="requirement" name="lbl_requirement" style="white-space: normal;"/>
+        <ui:VisualElement style="flex-grow: 0; flex-direction: row; align-items: center;">
+            <ui:Image name="img_arrow" source="project://database/Assets/Sprites/UI/arrow_icon.png?fileID=2800000&amp;guid=a268f39f07e56164e81cc76cddba09d6&amp;type=3#arrow_icon" tint-color="rgb(255, 255, 255)" style="width: 30px; height: 30px; margin-top: 0; margin-right: 20px; margin-bottom: 0; margin-left: 0;"/>
+            <ui:Label text="-25" name="lbl_deduction" style="color: rgb(219, 20, 20); -unity-font-style: bold;"/>
+            <ui:Image name="img_checkmark" source="project://database/Assets/Sprites/UI/checkmark_icon.png?fileID=2800000&amp;guid=76b19e2e81196a54a976d58141ad72f7&amp;type=3#checkmark_icon" tint-color="rgb(81, 180, 31)" style="width: 20px; height: 20px; margin-top: 0; margin-right: 5px; margin-bottom: 0; margin-left: 5px;"/>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

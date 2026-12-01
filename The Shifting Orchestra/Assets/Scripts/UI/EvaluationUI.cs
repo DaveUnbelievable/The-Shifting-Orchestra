@@ -9,6 +9,8 @@ public class EvaluationUI : MonoBehaviour
     private VisualTreeAsset performanceRequirementEvaluationAsset;
     [SerializeField]
     private VisualTreeAsset currenciesAsset;
+    [SerializeField]
+    private VisualTreeAsset performanceRequirementAsset;
     private Label lbl_performance;
     private VisualElement vel_requirement_performance;
     private Label lbl_gained_money;
@@ -58,9 +60,9 @@ public class EvaluationUI : MonoBehaviour
             evaluation.ShowEvaluation(requirementResult, performance.PerformedGigOffer.Tier);
         }
         // show performance
-        lbl_performance.text = $"performance: {performance.OverallPerformance.PercentageValue}/100%";
-        lbl_gained_money.text = $"gained money: {performance.MoneyReward}/{performance.PerformedGigOffer.MoneyReward}€";
-        lbl_gained_reputation.text = $"gained reputation: {performance.RepuationReward}/{performance.PerformedGigOffer.ReputationReward}";
+        lbl_performance.text = $"{performance.OverallPerformance.PercentageValue}/100%";
+        lbl_gained_money.text = $"{performance.MoneyReward}/{performance.PerformedGigOffer.MoneyReward}€";
+        lbl_gained_reputation.text = $"{performance.RepuationReward}/{performance.PerformedGigOffer.ReputationReward}";
         // hide next gig button if run is finished
         if (RunManager.Instance.RunFinished)
         {

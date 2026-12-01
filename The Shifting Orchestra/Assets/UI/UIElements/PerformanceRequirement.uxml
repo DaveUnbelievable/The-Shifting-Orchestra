@@ -1,12 +1,20 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:VisualElement name="vel_requirement" style="flex-direction: row; align-items: center; margin-top: 10px; margin-right: 10px; margin-bottom: 10px; margin-left: 10px;">
-        <ui:Image name="img_requirement_icon_orchestra_size" source="project://database/Assets/Sprites/UI/orchestra_size_icon.png?fileID=2800000&amp;guid=0143a1c8a848064438ae2984476278b2&amp;type=3#orchestra_size_icon" style="width: 30px; height: 30px;"/>
-        <ui:Image name="img_requirement_icon_instrument_prominence" source="project://database/Assets/Sprites/UI/spotlight_icon.png?fileID=2800000&amp;guid=2500af4d259e64a489f189762edf6317&amp;type=3#spotlight_icon" style="width: 30px; height: 30px;"/>
-        <ui:Image name="img_requirement_icon_volume" source="project://database/Assets/Sprites/UI/volume_icon.png?fileID=2800000&amp;guid=4f884f80369cab34ea5adc27e03176dc&amp;type=3#volume_icon" style="width: 30px; height: 30px;"/>
-        <ui:Image name="img_requirement_icon_tempo" source="project://database/Assets/Sprites/UI/metronome_icon.png?fileID=2800000&amp;guid=cb0e5f2186259b541b86525434b52533&amp;type=3#metronome_icon" style="width: 30px; height: 30px;"/>
-        <ui:Label text="Label" name="lbl_requirement" style="margin-left: 20px; margin-right: 20px;"/>
-        <ui:Image name="img_exclamation_mark_1" source="project://database/Assets/Sprites/UI/exclamation_mark_icon.png?fileID=2800000&amp;guid=1a263a315d1b8374e918e88c2f4ee1f3&amp;type=3#exclamation_mark_icon" style="width: 20px; height: 30px;"/>
-        <ui:Image name="img_exclamation_mark_2" source="project://database/Assets/Sprites/UI/exclamation_mark_icon.png?fileID=2800000&amp;guid=1a263a315d1b8374e918e88c2f4ee1f3&amp;type=3#exclamation_mark_icon" style="width: 20px; height: 30px;"/>
-        <ui:Image name="img_exclamation_mark_3" source="project://database/Assets/Sprites/UI/exclamation_mark_icon.png?fileID=2800000&amp;guid=1a263a315d1b8374e918e88c2f4ee1f3&amp;type=3#exclamation_mark_icon" style="width: 20px; height: 30px;"/>
+    <ui:VisualElement name="vel_requirement" style="flex-direction: row; align-items: center; margin-top: 10px; margin-right: 10px; margin-bottom: 10px; margin-left: 10px; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; flex-grow: 0;">
+        <ui:VisualElement style="flex-grow: 0; margin-right: 10px; margin-top: 10px; margin-bottom: 10px; margin-left: 10px; padding-right: 0; min-width: 30px;">
+            <ui:VisualElement style="flex-grow: 1; flex-direction: row; margin-bottom: 10px; justify-content: center;">
+                <ui:Image name="img_requirement_icon_orchestra_size" source="project://database/Assets/Sprites/UI/orchestra_size_icon.png?fileID=2800000&amp;guid=0143a1c8a848064438ae2984476278b2&amp;type=3#orchestra_size_icon" tint-color="rgba(0, 0, 0, 0.47)" style="width: 30px; height: 30px; min-width: 30px; display: flex;"/>
+                <ui:Image name="img_requirement_icon_instrument_prominence" source="project://database/Assets/Sprites/UI/spotlight_icon.png?fileID=2800000&amp;guid=2500af4d259e64a489f189762edf6317&amp;type=3#spotlight_icon" tint-color="rgba(0, 0, 0, 0.47)" style="width: 30px; height: 30px; min-width: 30px; display: flex;"/>
+                <ui:Image name="img_requirement_icon_volume" source="project://database/Assets/Sprites/UI/volume_icon.png?fileID=2800000&amp;guid=4f884f80369cab34ea5adc27e03176dc&amp;type=3#volume_icon" tint-color="rgba(0, 0, 0, 0.47)" style="width: 30px; height: 30px; min-width: 30px; display: flex;"/>
+                <ui:Image name="img_requirement_icon_tempo" source="project://database/Assets/Sprites/UI/metronome_icon.png?fileID=2800000&amp;guid=cb0e5f2186259b541b86525434b52533&amp;type=3#metronome_icon" tint-color="rgba(0, 0, 0, 0.47)" style="width: 30px; height: 30px; min-width: 30px;"/>
+            </ui:VisualElement>
+            <ui:VisualElement style="flex-grow: 1; flex-direction: row; justify-content: center;">
+                <ui:Image name="img_exclamation_mark_1" source="project://database/Assets/Sprites/UI/exclamation_mark_icon.png?fileID=2800000&amp;guid=1a263a315d1b8374e918e88c2f4ee1f3&amp;type=3#exclamation_mark_icon" tint-color="rgba(0, 0, 0, 0.47)" style="width: 20px; height: 30px; min-width: 20px;"/>
+                <ui:Image name="img_exclamation_mark_2" source="project://database/Assets/Sprites/UI/exclamation_mark_icon.png?fileID=2800000&amp;guid=1a263a315d1b8374e918e88c2f4ee1f3&amp;type=3#exclamation_mark_icon" tint-color="rgba(0, 0, 0, 0.47)" style="width: 20px; height: 30px; min-width: 20px;"/>
+                <ui:Image name="img_exclamation_mark_3" source="project://database/Assets/Sprites/UI/exclamation_mark_icon.png?fileID=2800000&amp;guid=1a263a315d1b8374e918e88c2f4ee1f3&amp;type=3#exclamation_mark_icon" tint-color="rgba(0, 0, 0, 0.47)" style="width: 20px; height: 30px; min-width: 20px;"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="VisualElement" style="flex-grow: 1; flex-shrink: 0; flex-basis: auto; margin-top: 10px; margin-right: 10px; margin-bottom: 10px; margin-left: 10px;">
+            <ui:Label text="Label" name="lbl_requirement" style="margin-left: 0; margin-right: 0; white-space: normal; flex-grow: 0; margin-top: 0; margin-bottom: 0;"/>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

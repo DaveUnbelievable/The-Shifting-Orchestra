@@ -27,12 +27,11 @@ public class MusicianOverview : VisualElement
         // set name
         lbl_name.text = musician.Name;
         // set instrument
-        lbl_instrument.text = musician.InstrumentType.ToString();
+        lbl_instrument.text = EnumDisplayNames.InstrumentTypeDisplayNames[musician.InstrumentType];
     }
 
     public void FireMusician(ClickEvent evt)
     {
         RunManager.Instance.FireMusician(musician);
-        // TODO: update preparation ui (list of musicians in group)
     }
 }

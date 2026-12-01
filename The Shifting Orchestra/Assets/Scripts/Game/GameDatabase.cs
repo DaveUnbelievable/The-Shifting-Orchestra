@@ -48,13 +48,13 @@ public class GameDatabase : MonoBehaviour
     public int GigPreferredTempoMin = 70;
     public int GigPreferredTempoMax = 130;
     // minimum and maximum preferred volume for a gig requirement
-    public float GigPreferredVolumeMin = 50;
-    public float GigPreferredVolumeMax = 100;
+    public int GigPreferredVolumeMin = 50;
+    public int GigPreferredVolumeMax = 100;
     // base volume
-    public float VolumeBase = 70;
+    public int VolumeBase = 70;
     // max and min volume
-    public float VolumeMin = 20;
-    public float VolumeMax = 100;
+    public int VolumeMin = 20;
+    public int VolumeMax = 100;
     // skin colors
     public List<Color> SkinColors;
     public Color ConductorSkinColor;

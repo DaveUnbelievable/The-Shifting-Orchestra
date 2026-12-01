@@ -8,13 +8,30 @@
         </ui:VisualElement>
         <ui:VisualElement name="vel_content" style="flex-grow: 1; width: 40%; align-self: flex-end; background-color: rgb(212, 206, 189); padding-top: 20px; padding-right: 20px; padding-bottom: 20px; padding-left: 20px;">
             <ui:VisualElement name="vel_gig_evaluation" style="flex-grow: 1;">
-                <ui:Label text="performance: 100%" name="lbl_maximum"/>
-                <ui:VisualElement name="vel_requirement_performance">
-                    <ui:Label text="requirement results (this label will be deleted)" name="Label"/>
+                <ui:Label text="Performance" style="font-size: 25px; -unity-font-style: bold; -unity-text-align: upper-left;"/>
+                <ui:VisualElement style="flex-grow: 0; margin-bottom: 5px; margin-top: 5px; flex-direction: row;">
+                    <ui:VisualElement style="flex-grow: 1;">
+                        <ui:Label text="100%" name="lbl_maximum" style="-unity-text-align: upper-right; -unity-font-style: bold;"/>
+                        <ui:VisualElement name="vel_requirement_performance" style="margin-top: 5px; margin-bottom: 5px;">
+                            <ui:Label text="requirement results (this label will be deleted)" name="Label"/>
+                        </ui:VisualElement>
+                        <ui:Label text="50/100%" name="lbl_performance" style="-unity-text-align: upper-right; -unity-font-style: bold;"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement style="flex-grow: 0;"/>
                 </ui:VisualElement>
-                <ui:Label text="performance" name="lbl_performance"/>
-                <ui:Label text="gained money" name="lbl_gained_money"/>
-                <ui:Label text="gained reputation" name="lbl_gained_reputation"/>
+                <ui:VisualElement style="flex-grow: 0; margin-top: 10px;">
+                    <ui:Label text="Rewards" style="font-size: 25px; -unity-font-style: bold; -unity-text-align: upper-left;"/>
+                    <ui:VisualElement style="flex-grow: 1; margin-left: 0; flex-direction: row; justify-content: flex-start; margin-top: 5px; margin-bottom: 5px;">
+                        <ui:VisualElement style="flex-grow: 0; flex-direction: row; align-items: center; justify-content: flex-start; margin-left: 0; margin-right: 20px;">
+                            <ui:Image source="project://database/Assets/Sprites/UI/money_icon.png?fileID=2800000&amp;guid=65ac2341dd4136348a6d745c841237d3&amp;type=3#money_icon" tint-color="rgb(231, 212, 60)" style="width: 30px; height: 30px;"/>
+                            <ui:Label text="gained money" name="lbl_gained_money" style="margin-left: 10px;"/>
+                        </ui:VisualElement>
+                        <ui:VisualElement style="flex-grow: 0; flex-direction: row; align-items: center; justify-content: flex-start; margin-left: 0; margin-right: 0;">
+                            <ui:Image source="project://database/Assets/Sprites/UI/reputation_icon.png?fileID=2800000&amp;guid=d4b5ba3f2aa85fd42a2411100d62d693&amp;type=3#reputation_icon" tint-color="rgb(128, 96, 181)" style="width: 30px; height: 30px;"/>
+                            <ui:Label text="gained reputation" name="lbl_gained_reputation" style="margin-left: 10px;"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
             </ui:VisualElement>
             <ui:Button text="FINISH RUN" name="btn_finish" class="secondary" style="align-self: flex-end;"/>
         </ui:VisualElement>

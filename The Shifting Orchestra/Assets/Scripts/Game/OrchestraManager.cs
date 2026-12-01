@@ -33,6 +33,7 @@ public class OrchestraManager : MonoBehaviour
     public Dictionary<Enums.InstrumentType, InstrumentGroup> InstrumentGroups;
 
     public Action TempoChanged;
+    public Action<Enums.InstrumentType> InstrumentGroupChanged;
 
     public void CreateStartingOrchestra()
     {
@@ -98,6 +99,8 @@ public class OrchestraManager : MonoBehaviour
         InstrumentGroups[musician.InstrumentType].Musicians.Add(musician);
         // show orchestra in layout
         OrchestraLayout.Instance.ShowOrchestra();
+        // event instrument group changed
+        InstrumentGroupChanged?.Invoke(musician.InstrumentType);
     }
 
     public void FireMusician(Musician musician)
@@ -110,7 +113,21 @@ public class OrchestraManager : MonoBehaviour
                 InstrumentGroups[musician.InstrumentType].Musicians.Remove(musician);
                 // show orchestra in layout
                 OrchestraLayout.Instance.ShowOrchestra();
+                // check validity of instrument group (delete if no musicians are left)
+                CheckInstrumentGroupValidity(InstrumentGroups[musician.InstrumentType]);
+                // event instrument group changed
+                InstrumentGroupChanged?.Invoke(musician.InstrumentType);
             }
+        }
+    }
+
+    private void CheckInstrumentGroupValidity(InstrumentGroup instrumentGroup)
+    {
+        // delete instrument group if no musicians are left
+        if (instrumentGroup.Musicians.Count == 0)
+        {
+            InstrumentGroups.Remove(instrumentGroup.InstrumentType);
+            Destroy(instrumentGroup.gameObject);
         }
     }
 

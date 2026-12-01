@@ -1,5 +1,3 @@
-using Unity.VisualScripting;
-using UnityEngine;
 using UnityEngine.UIElements;
 
 public class GigOfferCard : VisualElement
@@ -7,6 +5,7 @@ public class GigOfferCard : VisualElement
     private VisualElement vel_gig_offer;
     private Label lbl_gig_offer;
     private Label lbl_requirements;
+    private VisualElement vel_gig_requirements;
     private Label lbl_money_reward;
     private Label lbl_reputation_reward;
     private Button btn_accept;
@@ -22,6 +21,7 @@ public class GigOfferCard : VisualElement
         lbl_gig_offer = this.Q<Label>("lbl_gig_offer");
         // requirements
         lbl_requirements = this.Q<Label>("lbl_requirements");
+        vel_gig_requirements = this.Q<VisualElement>("vel_gig_requirements");
         // money
         lbl_money_reward = this.Q<Label>("lbl_money_reward");
         // reputation
@@ -31,7 +31,7 @@ public class GigOfferCard : VisualElement
         btn_accept.RegisterCallback<ClickEvent>(AcceptGig);
     }
 
-    public void ShowGigOffer(GigOffer gigOffer)
+    public void ShowGigOffer(GigOffer gigOffer, VisualTreeAsset performanceRequirementAsset)
     {
         this.gigOffer = gigOffer;
         // show title
@@ -39,16 +39,17 @@ public class GigOfferCard : VisualElement
         // background color
         vel_gig_offer.style.backgroundColor = gigOffer.Tier.TierColor;
         // show requirements
-        string allRequirements = "Requirements:\n";
+        vel_gig_requirements.Clear();
         foreach (GigRequirement requirement in gigOffer.Requirements)
         {
-            allRequirements += $"{requirement.GetRequirementText(gigOffer.Tier)}\n";
+            PerformanceRequirement performanceRequirement = new PerformanceRequirement(performanceRequirementAsset);
+            performanceRequirement.ShowRequirement(requirement, gigOffer.Tier);
+            vel_gig_requirements.Add(performanceRequirement);
         }
-        lbl_requirements.text = allRequirements;
         // show money
-        lbl_money_reward.text = $"Money: {gigOffer.MoneyReward} €";
+        lbl_money_reward.text = $"{gigOffer.MoneyReward} €";
         // show reputation
-        lbl_reputation_reward.text = $"Reputation: {gigOffer.ReputationReward}";
+        lbl_reputation_reward.text = $"{gigOffer.ReputationReward}";
     }
 
     private void AcceptGig(ClickEvent evt)

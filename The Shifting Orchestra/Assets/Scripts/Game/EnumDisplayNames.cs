@@ -32,4 +32,11 @@ public static class EnumDisplayNames
         {Enums.MusicalRole.MELODY, "melody"},
         {Enums.MusicalRole.RHYTHM, "rhythm"},
     };
+
+     public static Dictionary<int, string> InstrumentProminenceDisplayNames = new Dictionary<int, string> {
+        {0, "low prominence"},
+        {52, "medium prominence"},
+        {50, "high prominence"},
+        {75, "very high prominence"},
+    };
 }

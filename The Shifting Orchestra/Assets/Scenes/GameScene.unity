@@ -537,6 +537,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RunManager
   CurrentRunData: {fileID: 11400000, guid: cdba6fc350d7efb4d9f6142670149aca, type: 2}
+  MainCamera: {fileID: 519420028}
   RunFinished: 0
   RunWon: 0
   Upgrades:
@@ -778,8 +779,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1592030203}
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &655157534
@@ -1920,6 +1920,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GigOffersUI
   gigOfferAsset: {fileID: 9197481963319205126, guid: 6310fb3f91465c440982c01dc9c70e50, type: 3}
+  performanceRequirementAsset: {fileID: 9197481963319205126, guid: dca2f71ce4fc5e5449bf62972218abb4, type: 3}
 --- !u!1 &1364729425
 GameObject:
   m_ObjectHideFlags: 0
@@ -1991,6 +1992,7 @@ MonoBehaviour:
   musicianOverviewAsset: {fileID: 9197481963319205126, guid: b12b34f3fdd1cb64c9c5dc60f509510c, type: 3}
   musicianCardAsset: {fileID: 9197481963319205126, guid: 222d4a87256903a4f8f960b6ea76ceaf, type: 3}
   upgradeAsset: {fileID: 9197481963319205126, guid: 118fda344465f924fa40dd327e0d476e, type: 3}
+  performanceRequirementAsset: {fileID: 9197481963319205126, guid: dca2f71ce4fc5e5449bf62972218abb4, type: 3}
   possibleUpgrades:
   - {fileID: 11400000, guid: f0dc6c1688f6723498901cd5aecd655a, type: 2}
 --- !u!1 &1389618455
@@ -2364,7 +2366,7 @@ GameObject:
   - component: {fileID: 1592030203}
   - component: {fileID: 1592030204}
   m_Layer: 0
-  m_Name: curtains
+  m_Name: Curtains
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2378,15 +2380,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1592030202}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1121903546}
   - {fileID: 348562476}
   - {fileID: 1510090919}
-  m_Father: {fileID: 519420032}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!210 &1592030204
 SortingGroup:
@@ -2815,10 +2817,6 @@ MonoBehaviour:
     MusicalRole: 2
     Amount: 1
     Volume: 70
-  - InstrumentType: 5
-    MusicalRole: 4
-    Amount: 1
-    Volume: 70
   ReputationBase: 30
   ReputationMax: 100
   GigOfferAmount: 3
@@ -2829,7 +2827,7 @@ MonoBehaviour:
   GigPreferredVolumeMin: 50
   GigPreferredVolumeMax: 100
   VolumeBase: 70
-  VolumeMin: 0
+  VolumeMin: 20
   VolumeMax: 100
   SkinColors:
   - {r: 1, g: 0.8, b: 0.6, a: 1}
@@ -2891,6 +2889,7 @@ MonoBehaviour:
   - Martinez
   - Garcia
   ProminenceTextsInstrumentReplacePhrase: '[instrument]'
+  RequirementReplacePhrase: '[requirement]'
 --- !u!4 &1851038832
 Transform:
   m_ObjectHideFlags: 0
@@ -3144,6 +3143,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EvaluationUI
   performanceRequirementEvaluationAsset: {fileID: 9197481963319205126, guid: d237516cfd4084c4facc20e2d9bbb2e8, type: 3}
   currenciesAsset: {fileID: 9197481963319205126, guid: 9207fb8d74263ac4cbe2c4ad18175cb3, type: 3}
+  performanceRequirementAsset: {fileID: 0}
 --- !u!4 &1999303547
 Transform:
   m_ObjectHideFlags: 0
@@ -3420,6 +3420,7 @@ SceneRoots:
   - {fileID: 519420032}
   - {fileID: 1311056228}
   - {fileID: 1626974172}
+  - {fileID: 1592030203}
   - {fileID: 10269030}
   - {fileID: 1827990779}
   - {fileID: 1325838400}

@@ -8,6 +8,7 @@ public class MusicianCard : VisualElement
     private Button btn_hire;
     private Musician musician;
     private PreparationUI parentUI;
+    private bool isListeningForMoneyChanges;
 
     public MusicianCard(VisualTreeAsset template, PreparationUI parentUI)
     {
@@ -24,10 +25,29 @@ public class MusicianCard : VisualElement
         btn_hire.text = $"HIRE {GameDatabase.Instance.HireMusicianBaseCost}€";
         btn_hire.RegisterCallback<ClickEvent>(HireMusician);
 
-        RunManager.Instance.MoneyChanged += () =>
+        RegisterCallback<AttachToPanelEvent>(OnAttachToPanel);
+        RegisterCallback<DetachFromPanelEvent>(OnDetachFromPanel);
+        ToggleHireButton();
+    }
+
+    private void OnAttachToPanel(AttachToPanelEvent evt)
+    {
+        if (isListeningForMoneyChanges)
         {
-            ToggleHireButton();
-        };
+            return;
+        }
+        RunManager.Instance.MoneyChanged += ToggleHireButton;
+        isListeningForMoneyChanges = true;
+    }
+
+    private void OnDetachFromPanel(DetachFromPanelEvent evt)
+    {
+        if (!isListeningForMoneyChanges)
+        {
+            return;
+        }
+        RunManager.Instance.MoneyChanged -= ToggleHireButton;
+        isListeningForMoneyChanges = false;
     }
 
     public void ShowMusician(Musician musician)
@@ -36,7 +56,7 @@ public class MusicianCard : VisualElement
         // set name
         lbl_name.text = musician.Name;
         // set instrument
-        lbl_instrument.text = musician.InstrumentType.ToString();
+        lbl_instrument.text = EnumDisplayNames.InstrumentTypeDisplayNames[musician.InstrumentType];
     }
 
     private void HireMusician(ClickEvent evt)

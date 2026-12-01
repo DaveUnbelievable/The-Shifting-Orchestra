@@ -6,6 +6,8 @@ public class GigOffersUI : MonoBehaviour
 {
     [SerializeField]
     private VisualTreeAsset gigOfferAsset;
+    [SerializeField]
+    private VisualTreeAsset performanceRequirementAsset;
 
     private VisualElement vel_gig_offers;
     private Button btn_reroll_gig_offers;
@@ -53,7 +55,7 @@ public class GigOffersUI : MonoBehaviour
         {
             GigOfferCard card = new GigOfferCard(gigOfferAsset);
             vel_gig_offers.Add(card);
-            card.ShowGigOffer(gigOffer);
+            card.ShowGigOffer(gigOffer, performanceRequirementAsset);
         }
     }
 

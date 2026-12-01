@@ -9,9 +9,17 @@
         </ui:VisualElement>
         <ui:TabView name="TabView" style="width: 40%; align-self: flex-end; background-color: rgb(212, 206, 189); flex-grow: 1;">
             <ui:Tab label="GIG" name="tab_chosen_gig" style="margin-top: 10px; margin-right: 10px; margin-bottom: 10px; margin-left: 10px;">
-                <ui:Label text="money" name="lbl_gig_money_reward"/>
-                <ui:Label text="reputation" name="lbl_gig_reputation_reward"/>
-                <ui:Label text="requirements" name="lbl_gig_requirements"/>
+                <ui:Label text="Rewards" name="lbl_rewards" style="-unity-font-style: bold; font-size: 25px; margin-top: 10px;"/>
+                <ui:VisualElement style="flex-grow: 1; flex-direction: row; margin-left: 20px; margin-bottom: 5px; margin-top: 5px; margin-right: 20px;">
+                    <ui:Image source="project://database/Assets/Sprites/UI/money_icon.png?fileID=2800000&amp;guid=65ac2341dd4136348a6d745c841237d3&amp;type=3#money_icon" tint-color="rgb(231, 212, 60)" style="width: 30px; height: 30px;"/>
+                    <ui:Label text="money" name="lbl_gig_money_reward" style="margin-left: 10px;"/>
+                </ui:VisualElement>
+                <ui:VisualElement style="flex-grow: 1; flex-direction: row; margin-left: 20px; margin-right: 20px;">
+                    <ui:Image source="project://database/Assets/Sprites/UI/reputation_icon.png?fileID=2800000&amp;guid=d4b5ba3f2aa85fd42a2411100d62d693&amp;type=3#reputation_icon" tint-color="rgb(128, 96, 181)" style="width: 30px; height: 30px;"/>
+                    <ui:Label text="reputation" name="lbl_gig_reputation_reward" style="margin-left: 10px;"/>
+                </ui:VisualElement>
+                <ui:Label text="Requirements" name="lbl_requirements" style="-unity-font-style: bold; font-size: 25px; margin-top: 10px;"/>
+                <ui:VisualElement name="vel_gig_requirements" style="margin-right: 20px; margin-left: 20px; margin-top: 5px; margin-bottom: 5px;"/>
             </ui:Tab>
             <ui:Tab label="ORCHESTRA" name="tab_orchestra" style="margin-right: 10px; margin-left: 10px; margin-top: 10px; margin-bottom: 10px;">
                 <ui:VisualElement name="vel_full_orchestra_change" style="flex-grow: 1;">
@@ -19,10 +27,13 @@
                     <ui:DropdownField label="TEMPO" name="drp_tempo_change"/>
                     <ui:DropdownField label="INSTRUMENT" name="drp_instrument_group"/>
                 </ui:VisualElement>
-                <ui:VisualElement name="vel_instrument_group_changes" style="flex-grow: 1;">
+                <ui:VisualElement name="vel_instrument_group_changes" style="flex-grow: 1; display: flex;">
                     <ui:Slider label="VOLUME" value="70" high-value="100" name="sld_volume_change" low-value="20"/>
                     <ui:DropdownField label="ROLE" name="drp_musical_role"/>
                     <ui:VisualElement name="vel_musicians" style="flex-grow: 1; flex-direction: row; flex-wrap: wrap;"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="vel_instrument_group_empty" style="flex-grow: 1; margin-top: 10px; margin-right: 5px; margin-bottom: 10px; margin-left: 5px;">
+                    <ui:Label text="There are no musicians in your orchestra for this instrument. Please hire atleast one musician for this group to edit its volume and role." name="lbl_no_instrument_group" style="white-space: normal;"/>
                 </ui:VisualElement>
             </ui:Tab>
             <ui:Tab label="HIRING" name="tab_musician_market" style="margin-top: 10px; margin-right: 10px; margin-bottom: 10px; margin-left: 10px;">

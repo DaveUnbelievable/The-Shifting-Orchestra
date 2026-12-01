@@ -34,6 +34,7 @@ public class RunManager : MonoBehaviour
     }
     
     public RunData CurrentRunData;
+    public GameObject MainCamera;
 
     [HideInInspector]
     public List<GigOffer> GigOffers {get; private set;}
@@ -99,6 +100,8 @@ public class RunManager : MonoBehaviour
 
                 // generate random musician per instrument
                 GenerateMusiciansForHire();
+                // set camera position
+                MainCamera.transform.position = new Vector3(5.5f, 2f, -10);
 
                 break;
             case Enums.RunState.GIG:
@@ -107,6 +110,9 @@ public class RunManager : MonoBehaviour
 
                 break;
             case Enums.RunState.EVALUATION:
+
+                // set camera position
+                MainCamera.transform.position = new Vector3(5.5f, 2f, -10);
 
                 // evaluate performance
                 GigPerformance = _performanceManager.EvaluatePerformance(OrchestraManager.Instance, ChosenGigOffer);
@@ -146,6 +152,9 @@ public class RunManager : MonoBehaviour
                 break;
             case Enums.RunState.PREPARATION:
             
+                // reset camera position
+                MainCamera.transform.position = new Vector3(0, 0, -10);
+
                 break;
             case Enums.RunState.GIG:
 
@@ -155,6 +164,9 @@ public class RunManager : MonoBehaviour
             case Enums.RunState.EVALUATION:
 
                 MusicManager.Instance.StopMusic();
+
+                // reset camera position
+                MainCamera.transform.position = new Vector3(0, 0, -10);
 
                 break;
             case Enums.RunState.END:

@@ -13,9 +13,10 @@ public class PreparationUI : MonoBehaviour
     [SerializeField]
     private VisualTreeAsset upgradeAsset;
     [SerializeField]
+    private VisualTreeAsset performanceRequirementAsset;
+    [SerializeField]
     private List<OrchestraUpgrade> possibleUpgrades;
 
-    private Label lbl_gig_requirements;
     private Label lbl_gig_money_reward;
     private Label lbl_gig_reputation_reward;
 
@@ -29,13 +30,18 @@ public class PreparationUI : MonoBehaviour
     private VisualElement vel_musician_market;
     private VisualElement vel_upgrades;
 
+
+    private VisualElement vel_instrument_group_changes;
+    private VisualElement vel_instrument_group_empty;
+    private VisualElement vel_gig_requirements;
+
     private InstrumentGroup currentSelectedInstrumentGroup;
 
     private void Start()
     {
         VisualElement root = GetComponent<UIDocument>().rootVisualElement;
         // gig requirements
-        lbl_gig_requirements = root.Q<Label>("lbl_gig_requirements");
+        vel_gig_requirements = root.Q<VisualElement>("vel_gig_requirements");
         // gig money reward
         lbl_gig_money_reward = root.Q<Label>("lbl_gig_money_reward");
         // gig reputation reward
@@ -64,6 +70,11 @@ public class PreparationUI : MonoBehaviour
         btn_perform_gig = root.Q<Button>("btn_perform_gig");
         btn_perform_gig.RegisterCallback<ClickEvent>(PerformGig);
         
+        // instrument group changes
+        vel_instrument_group_changes = root.Q<VisualElement>("vel_instrument_group_changes");
+        vel_instrument_group_empty = root.Q<VisualElement>("vel_instrument_group_empty");
+        vel_instrument_group_empty.style.display = DisplayStyle.None;
+
         RunManager.Instance.StateChanged += (state) =>
         {
             if (state == Enums.RunState.PREPARATION)
@@ -77,6 +88,11 @@ public class PreparationUI : MonoBehaviour
         RunManager.Instance.RunStarted += () =>
         {
             FillDropdownFields();
+        };
+
+        OrchestraManager.Instance.InstrumentGroupChanged += (instrumentGroup) =>
+        {
+            InstrumentGroupChanged(instrumentGroup);
         };
     }
     
@@ -126,6 +142,8 @@ public class PreparationUI : MonoBehaviour
     {
         if (OrchestraManager.Instance.InstrumentGroups.ContainsKey(instrumentType))
         {
+            vel_instrument_group_changes.style.display = DisplayStyle.Flex;
+            vel_instrument_group_empty.style.display = DisplayStyle.None;
             InstrumentGroup instrumentGroup = OrchestraManager.Instance.InstrumentGroups[instrumentType];
             if (instrumentGroup != null)
             {
@@ -143,6 +161,10 @@ public class PreparationUI : MonoBehaviour
                     overview.SetMusician(musician);
                 }
             }
+        } else
+        {
+            vel_instrument_group_changes.style.display = DisplayStyle.None;
+            vel_instrument_group_empty.style.display = DisplayStyle.Flex;
         }
     }
 
@@ -201,17 +223,18 @@ public class PreparationUI : MonoBehaviour
     public void ShowChosenGig()
     {
         GigOffer gigOffer = RunManager.Instance.ChosenGigOffer;
+        // show money
+        lbl_gig_money_reward.text = $"{gigOffer.MoneyReward} €";
+        // show reputation
+        lbl_gig_reputation_reward.text = $"{gigOffer.ReputationReward}";
         // show requirements
-        string allRequirements = "Requirements:\n";
+        vel_gig_requirements.Clear();
         foreach (GigRequirement requirement in gigOffer.Requirements)
         {
-            allRequirements += $"{requirement.GetRequirementText(gigOffer.Tier)}\n";
+            PerformanceRequirement performanceRequirement = new PerformanceRequirement(performanceRequirementAsset);
+            performanceRequirement.ShowRequirement(requirement, gigOffer.Tier);
+            vel_gig_requirements.Add(performanceRequirement);
         }
-        lbl_gig_requirements.text = allRequirements;
-        // show money
-        lbl_gig_money_reward.text = $"Money: {gigOffer.MoneyReward} €";
-        // show reputation
-        lbl_gig_reputation_reward.text = $"Reputation: {gigOffer.ReputationReward}";
     }
 
     private void PerformGig(ClickEvent evt)
@@ -230,8 +253,6 @@ public class PreparationUI : MonoBehaviour
             
             vel_upgrades.Add(CreateUpgradeCard(upgrade));
         }
-
-        // TODO: Upgrade Button Callback, Upgrade Cost, Check if enough money, ...
     }
 
     private VisualElement CreateUpgradeCard(OrchestraUpgrade upgrade)

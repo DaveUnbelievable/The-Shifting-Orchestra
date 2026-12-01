@@ -9,7 +9,7 @@ public class GigRequirement
     public Enums.GigRequirementType RequirementType;
     public KeyValuePair<Enums.InstrumentType, int>? PreferredInstrumentProminence { get; private set; }
     public Enums.AudioClipSpeed? PreferredTempo { get; private set; }
-    public float? PreferredVolume { get; private set; }
+    public int? PreferredVolume { get; private set; }
     public int? MinOrchestraSize {get; private set;}
     public Enums.GigRequirementImportance Importance;
 
@@ -24,7 +24,7 @@ public class GigRequirement
                 break;
             case Enums.GigRequirementType.VOLUME:
                 // Random between 50 and 100
-                PreferredVolume = Random.Range(GameDatabase.Instance.GigPreferredVolumeMin, GameDatabase.Instance.GigPreferredVolumeMax);
+                PreferredVolume = Random.Range(GameDatabase.Instance.GigPreferredVolumeMin, GameDatabase.Instance.GigPreferredVolumeMax + 1);
                 break;
             case Enums.GigRequirementType.ORCHESTRA_SIZE:
                 int currentReputation = RunManager.Instance.CurrentRunData.CurrentReputation;
@@ -67,7 +67,37 @@ public class GigRequirement
                 requirementText = tier.OrchestraSizeText.Replace(GameDatabase.Instance.RequirementReplacePhrase, MinOrchestraSize.ToString());
                 break;
         }
-        requirementText += $"({Importance})";
         return requirementText;
+    }
+
+    public string GetEvaluationText()
+    {
+        string evaluationText = "not found";
+        switch (RequirementType) {
+            case Enums.GigRequirementType.INSTRUMENTS:
+                string instrument = EnumDisplayNames.InstrumentTypeDisplayNames[(Enums.InstrumentType)PreferredInstrumentProminence?.Key];
+                string prominenceText = string.Empty;
+                int currentHighestProminenceLevel = -1;
+                foreach (KeyValuePair<int, string> instrumentProminenceText in EnumDisplayNames.InstrumentProminenceDisplayNames)
+                {
+                    if (instrumentProminenceText.Key <= PreferredInstrumentProminence?.Value && instrumentProminenceText.Key > currentHighestProminenceLevel)
+                    {
+                        prominenceText = instrumentProminenceText.Value;
+                        currentHighestProminenceLevel = instrumentProminenceText.Key;
+                    }
+                }
+                evaluationText = $"{instrument}: {prominenceText}";
+                break;
+            case Enums.GigRequirementType.TEMPO:
+                evaluationText = $"Tempo: {EnumDisplayNames.AudioClipSpeedDisplayNames[(Enums.AudioClipSpeed)PreferredTempo]}";
+                break;
+            case Enums.GigRequirementType.VOLUME:
+                evaluationText = $"Volume: {PreferredVolume}";
+                break;
+            case Enums.GigRequirementType.ORCHESTRA_SIZE:
+                evaluationText = $"Orchestra Size: {MinOrchestraSize}";
+                break;
+        }
+        return evaluationText;
     }
 }
